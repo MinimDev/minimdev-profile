@@ -74,7 +74,11 @@ export default function ProductCatalogClient() {
                 <span aria-hidden="true">·</span>
                 <span>{product.ecosystem}</span>
                 <span aria-hidden="true">·</span>
-                <span className="font-mono tabular-nums">v{product.version}</span>
+                <span className="font-mono tabular-nums">
+                  {/^\d/.test(product.version)
+                    ? `v${product.version}`
+                    : product.version}
+                </span>
                 <span aria-hidden="true">·</span>
                 <span>{product.license} License</span>
               </div>

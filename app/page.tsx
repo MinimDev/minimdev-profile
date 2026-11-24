@@ -195,7 +195,11 @@ export default function HomePage() {
                   <span aria-hidden="true">·</span>
                   <span>{product.ecosystem}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">v{product.version}</span>
+                  <span className="font-mono tabular-nums">
+                    {/^\d/.test(product.version)
+                      ? `v${product.version}`
+                      : product.version}
+                  </span>
                 </div>
 
                 <h3 className="text-lg font-semibold text-slate-900">

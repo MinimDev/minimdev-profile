@@ -54,7 +54,7 @@ export interface ArchitectureLayer {
   codeSamples: ArchitectureCodeSample[];
 }
 
-export type ChangeType = 'Added' | 'Improved' | 'Fixed';
+export type ChangeType = 'Added' | 'Changed' | 'Fixed';
 
 export interface ChangelogItem {
   type: ChangeType;
@@ -70,6 +70,10 @@ export interface ChangelogRelease {
   title: string;
   summary: string;
   changes: ChangelogItem[];
+  sourceLabel?: string;
+  githubUrl?: string;
+  nugetUrl?: string;
+  isPrerelease?: boolean;
 }
 
 export interface RoadmapMilestone {
@@ -157,13 +161,13 @@ export const PRODUCTS: Product[] = [
     name: 'MinimDev Clean Architecture Scaffolder',
     shortName: 'ArchStudio Scaffolder',
     tagline:
-      'Desktop GUI code generator (ArchStudio) built with .NET MAUI Blazor Hybrid for Clean Architecture & CQRS scaffolding.',
+      'Desktop GUI code generator (ArchStudio) built with .NET MAUI Blazor Hybrid for Clean Architecture v1.9+ CQRS, WebAPI, and MudBlazor WebUI scaffolding.',
     description:
-      'Official companion desktop scaffolder for Minimdev.CleanArchitecture.Template. Visually define Domain entities and generate Clean Architecture & CQRS boilerplate—Commands, Queries, FluentValidation validators, Repositories, EF Core configurations, smart REST controllers, and Roslyn-injected DbSets—in seconds using customizable Scriban templates.',
+      'Official companion desktop scaffolder for Minimdev.CleanArchitecture.Template. Visually define Domain entities and relationships to generate full-stack Clean Architecture boilerplate—ValueTask source-generated Mediator CQRS handlers, FluentValidation validators, Mapster configs, EF Core configurations, Roslyn-injected DbSets & Permissions, PBAC-guarded REST controllers, and MudBlazor WebUI pages—backed by customizable Scriban templates.',
     category: 'Tooling',
     ecosystem: '.NET 10 / MAUI Blazor',
     status: 'Stable',
-    version: '1.0.0',
+    version: 'main',
     license: 'MIT',
     githubRepo: 'MinimDev/minimdev-clean-architecture-scaffolder',
     githubUrl: 'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder',
@@ -174,45 +178,45 @@ export const PRODUCTS: Product[] = [
     hasDocs: true,
     highlights: [
       '.NET MAUI Blazor Hybrid',
-      'Visual Entity Builder',
-      'Full CQRS & FluentValidation',
-      'Roslyn DbContext Injection',
+      'Aligned with Template v1.9.0',
+      'Full-Stack MudBlazor WebUI Gen',
+      'ValueTask Mediator & PBAC',
+      'Roslyn DbContext & Permissions Injection',
       'Customizable Scriban Templates',
-      'Auditing-Aware DTOs',
     ],
     capabilities: [
       {
         index: '01',
-        title: 'Visual Entity Builder & Smart Auditing Filter',
+        title: 'Visual Entity Builder, Relations & Smart Auditing Filter',
         summary:
-          'Define entities and properties in a desktop UI while automatically keeping audit metadata out of public DTOs.',
+          'Define entities, custom foreign keys, and properties in a desktop UI with dark mode, layer presets, and relation expansion drawer.',
         details:
-          'Supports BaseAuditableEntity and ISoftDeletable conventions out of the box. Auditable properties such as IsDeleted and CreatedAt are automatically filtered from generated API DTOs and Update commands to keep OpenAPI contracts clean.',
+          'Supports BaseAuditableEntity and ISoftDeletable conventions out of the box. Automatically filters auditable fields (IsDeleted, CreatedAt, ModifiedAt) from DTOs and Update commands, and prevents invalid relations on primitive types.',
         featured: true,
       },
       {
         index: '02',
-        title: 'Complete CQRS & FluentValidation Generation',
+        title: 'Template v1.9.0 CQRS & FluentValidation Generation',
         summary:
-          'Generate Create, Update, Delete commands, GetById and paginated GetAll queries, and validators in one click.',
+          'Generates compile-time Mediator ValueTask<Result<T>> handlers, validators (including DeleteCommandValidator), and SearchTerm pagination.',
         details:
-          'Scaffolds Domain entity classes, domain errors, Application repository interfaces, CQRS command/query handlers, and FluentValidation rules tailored to each entity with optional safe file-overwrite controls.',
+          'Scaffolds Domain entities, errors, repository contracts, Create/Update/Delete commands, GetById and database-paginated GetAll queries, Mapster MappingConfig, and FluentValidation rules with safe overwrite controls.',
       },
       {
         index: '03',
-        title: 'Roslyn-Powered EF Core DbContext Integration',
+        title: 'Roslyn Auto-Injection for DbContext, Permissions & WebUI',
         summary:
-          'Safely injects DbSet<T> properties into ApplicationDbContext.cs via Microsoft.CodeAnalysis.CSharp syntax trees.',
+          'Uses Microsoft.CodeAnalysis.CSharp syntax trees to inject DbSet<T>, HasQueryFilter, Permissions.cs, Program.cs, and NavMenu.razor.',
         details:
-          'Also generates IEntityTypeConfiguration mappings and concrete repository classes in Infrastructure.Persistence without fragile regex replacements or breaking existing DbContext code.',
+          'Safely injects DbSet properties and soft-delete query filters into ApplicationDbContext, registers new entity permissions into Permissions.GetAll() and GetGrouped(), and wires WebUI navigation automatically.',
       },
       {
         index: '04',
-        title: 'Smart REST Controllers & Scriban Templates',
+        title: 'Full-Stack PBAC WebAPI & MudBlazor WebUI Scaffolding',
         summary:
-          'Produces thin [ApiController] endpoints backed by editable .sbn Scriban templates.',
+          'Generates versioned, rate-limited [HasPermission] REST controllers and complete MudBlazor CRUD pages backed by Scriban (.sbn) templates.',
         details:
-          'Binds Update commands cleanly to DTOs without leaking route IDs into JSON bodies. Customize any file in the Templates/ directory to match your team’s exact C# coding standards.',
+          'Outputs WebUI PageList, Create/Edit/Detail/ConfirmDelete dialogs, AuthorizedHttpClient services, and DTOs. Customize any .sbn template inside Templates/ to match your exact team conventions.',
         featured: true,
       },
     ],
@@ -539,6 +543,37 @@ app.Run();`,
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
+    id: 'scaffolder-2026-11-24',
+    productSlug: 'clean-architecture-scaffolder',
+    productName: 'MinimDev Clean Architecture Scaffolder',
+    version: 'commit faa5882',
+    date: '2026-11-24',
+    title: 'Align Scaffolder with CleanArchitecture Template v1.9.0 & Fix MAUI Build',
+    summary:
+      'Updated generated CQRS, WebAPI, and MudBlazor WebUI templates to match Minimdev.CleanArchitecture.Template v1.9.0 and resolved .NET 10 MAUI workload restore issues.',
+    sourceLabel: 'GitHub Commits',
+    githubUrl:
+      'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder/commit/faa5882',
+    changes: [
+      {
+        type: 'Changed',
+        text: 'Migrated generated CQRS handlers from MediatR to compile-time source-generated Mediator (ValueTask<Result<T>>) and updated void commands to return Result.',
+      },
+      {
+        type: 'Added',
+        text: 'Added DeleteCommandValidator template, SearchTerm + database-level pagination in GetAllQuery, and automatic Permissions.cs GetAll()/GetGrouped() injection.',
+      },
+      {
+        type: 'Changed',
+        text: 'Modernized WebAPI Controller template with IMediator, ApiVersion, RateLimiting, and polished WebUI EmptyState, ConfirmDeleteDialog, and DetailDialog templates.',
+      },
+      {
+        type: 'Fixed',
+        text: 'Fixed PropertyModel/EntityModel audit field detection (CreatedAt/ModifiedAt), added Directory.Build.targets to bypass missing maui-tizen validation, and set fallback MauiVersion to 10.0.20.',
+      },
+    ],
+  },
+  {
     id: 'ca-1-9-0',
     productSlug: 'clean-architecture-template',
     productName: 'Minimdev.CleanArchitecture.Template',
@@ -546,51 +581,78 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     date: '2026-10-30',
     title: 'Source-Generated Mediator Migration (100% Free MIT) & Native AOT Readiness',
     summary:
-      'Migrated CQRS dispatching to the third-party MIT-licensed martinothamar/Mediator source generator with ValueTask<TResult> handlers and a zero-dependency Domain layer.',
+      'Replaced commercial/dual-licensed MediatR with compile-time martinothamar/Mediator, ValueTask<TResult> handlers, and a zero-package Domain layer.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/releases/tag/v1.9.0',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.9.0',
     changes: [
       {
         type: 'Added',
-        text: 'Integrated compile-time martinothamar/Mediator (Mediator.Abstractions & Mediator.SourceGenerator) under the MIT license, eliminating reflection scanning and commercial licensing friction.',
+        text: 'Source-Generated Mediator Migration (martinothamar/Mediator — Mediator.Abstractions & Mediator.SourceGenerator, 100% Free MIT License) eliminating runtime reflection.',
       },
       {
-        type: 'Improved',
-        text: 'Converted CQRS handlers and pipeline behaviors to ValueTask<TResult> for low-allocation synchronous paths and .NET 10 Native AOT compatibility.',
+        type: 'Changed',
+        text: 'Converted CQRS handlers and pipeline behaviors to ValueTask<TResult> with [assembly: MediatorOptions(ServiceLifetime = ServiceLifetime.Scoped)] and .NET 10 Native AOT compatibility.',
       },
       {
-        type: 'Improved',
-        text: 'Configured [assembly: MediatorOptions(ServiceLifetime = ServiceLifetime.Scoped)] for safe EF Core DbContext lifetime alignment.',
-      },
-      {
-        type: 'Improved',
-        text: 'Purified Domain layer to zero external NuGet dependencies with a decoupled IDomainEvent interface while preserving Idempotency, Logging, Validation, and DomainEventPublishing behaviors.',
+        type: 'Changed',
+        text: 'Purified CleanArchitecture.Domain to zero external package dependencies with a decoupled IDomainEvent interface while retaining Idempotency, Logging, Validation, and DomainEventPublishing behaviors.',
       },
     ],
   },
   {
-    id: 'scaffolder-1-0-0',
+    id: 'scaffolder-2026-10-27',
     productSlug: 'clean-architecture-scaffolder',
     productName: 'MinimDev Clean Architecture Scaffolder',
-    version: 'v1.0.0',
+    version: 'commit 17a7e77',
     date: '2026-10-27',
-    title: 'ArchStudio MAUI Blazor Desktop Scaffolder & Roslyn DbContext Injection',
+    title: 'Studio Layout Overhaul, Relation Drawer, Dark Mode & WebUI Template Fixes',
     summary:
-      'Companion desktop GUI code generator for Minimdev.CleanArchitecture.Template supporting visual entity modeling, full CQRS & FluentValidation generation, and editable Scriban templates.',
+      'Expanded the ArchStudio desktop interface with relation drawer, layer presets, search, and dark mode alongside WebUI client and parser fixes.',
+    sourceLabel: 'GitHub Commits',
+    githubUrl:
+      'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder/commit/17a7e77',
     changes: [
       {
         type: 'Added',
-        text: 'Visual Entity Builder built on .NET 10 and .NET MAUI Blazor Hybrid with automatic pluralization and auditing-aware DTO filtering.',
+        text: 'Optimized studio layout with relation expansion drawer, layer presets, accordions, search, and dark mode.',
+      },
+      {
+        type: 'Fixed',
+        text: 'Aligned WebUI client with AuthorizedHttpClient.SendAsync and fixed Guid null-check in DetailDialog.',
+      },
+      {
+        type: 'Fixed',
+        text: 'Prevented EntityParserService from mutating SupportedTypes and ensured semicolon formatting in CreateCommandValidator.',
+      },
+    ],
+  },
+  {
+    id: 'scaffolder-2026-10-26',
+    productSlug: 'clean-architecture-scaffolder',
+    productName: 'MinimDev Clean Architecture Scaffolder',
+    version: 'commit af30afb',
+    date: '2026-10-26',
+    title: 'Full-Stack MudBlazor WebUI Scaffolding, PBAC & Roslyn Auto-Injections',
+    summary:
+      'Added full-stack MudBlazor WebUI templates, Mapster MappingConfig, PBAC controller attributes, and Roslyn auto-injection across Permissions, Program.cs, and NavMenu.',
+    sourceLabel: 'GitHub Commits',
+    githubUrl:
+      'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder/commit/af30afb',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Added MudBlazor WebUI CRUD templates (PageList, Dialogs, ClientService, DTOs), Mapster MappingConfig, and PBAC HasPermission controller support.',
       },
       {
         type: 'Added',
-        text: 'Full CQRS code generation for Create, Update, Delete (with soft-delete support), GetById, and paginated GetAll queries plus FluentValidation rules.',
+        text: 'Implemented Roslyn auto-injections for Permissions.cs, WebUI Program.cs, and NavMenu.razor plus smart relationship guard for primitive types.',
       },
       {
-        type: 'Added',
-        text: 'Roslyn (Microsoft.CodeAnalysis.CSharp) syntax tree rewriting to auto-inject DbSet<T> properties into ApplicationDbContext.',
-      },
-      {
-        type: 'Added',
-        text: 'Customizable Scriban (.sbn) templates under Templates/ for Domain, Application, Infrastructure.Persistence, and WebAPI REST controllers.',
+        type: 'Changed',
+        text: 'Updated Scriban to 7.5.3 resolving security vulnerability advisory.',
       },
     ],
   },
@@ -600,25 +662,26 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     productName: 'Minimdev.CleanArchitecture.Template',
     version: 'v1.8.0',
     date: '2026-10-23',
-    title: 'Reactive Notification State, Command Palette (Ctrl+K) & Shared MudBlazor Library',
+    title: 'Centralized Reactive Notifications, Command Palette (Ctrl+K) & Shared WebUI Library',
     summary:
-      'Modernized the Blazor Server WebUI shell with centralized reactive notification state, global Spotlight Command Palette, 6 enterprise themes, and reusable CRUD components.',
+      'Modernized the MudBlazor Server WebUI with NotificationStateService, silent 401 token refresh, Spotlight Command Palette, 6 themes, and reusable CRUD components.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/releases/tag/v1.8.0',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.8.0',
     changes: [
       {
         type: 'Added',
-        text: 'NotificationStateService scoped state management with instant badge updates and silent 401 Unauthorized token refresh in AuthorizedHttpClient.',
+        text: 'NotificationStateService scoped state management with instant badge updates and silent 401 token refresh fallback in AuthorizedHttpClient.',
       },
       {
         type: 'Added',
-        text: 'Spotlight-style Command Palette (Ctrl+K / Cmd+K), dynamic AppBreadcrumbs, ThemePickerMenu (6 enterprise themes), and dedicated AuthLayout.',
+        text: 'Spotlight Command Palette (Ctrl+K / Cmd+K), dynamic AppBreadcrumbs, ThemePickerMenu (6 enterprise themes), and dedicated AuthLayout.',
       },
       {
         type: 'Added',
-        text: 'Shared WebUI component library: PageHeader, EmptyState, ConfirmDeleteDialog, TableSkeleton, and StatCard.',
-      },
-      {
-        type: 'Improved',
-        text: 'Upgraded Products, Users (PBAC matrix), AuditLogs (side-by-side JSON diff viewer), and AppSettings pages with responsive mobile touch targets.',
+        text: 'Shared reusable component library (PageHeader, EmptyState, ConfirmDeleteDialog, TableSkeleton, StatCard) and modernized Products, Users, AuditLogs, and AppSettings pages.',
       },
     ],
   },
@@ -628,25 +691,249 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     productName: 'Minimdev.CleanArchitecture.Template',
     version: 'v1.7.0',
     date: '2026-10-20',
-    title: 'Enterprise Permission-Based Access Control (PBAC) & Role Matrix UI',
+    title: 'Enterprise Permission-Based Access Control (PBAC) & WebUI Overhaul',
     summary:
-      'Replaced static string roles with granular permission-based authorization, dynamic policy synthesis, JWT permission claims enrichment, and an interactive WebUI permissions matrix.',
+      'Introduced granular [HasPermission(...)] authorization with dynamic policy synthesis, JWT permission claims enrichment, Role Permissions Matrix UI, and full test coverage.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/releases/tag/v1.7.0',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.7.0',
     changes: [
       {
         type: 'Added',
-        text: 'Declarative [HasPermission(...)] attribute, PermissionPolicyProvider, and PermissionAuthorizationHandler with automatic Admin superadmin bypass.',
+        text: 'Declarative [HasPermission(...)] attribute, PermissionPolicyProvider, PermissionAuthorizationHandler with Admin superadmin bypass, and RolePermission persistence.',
       },
       {
         type: 'Added',
-        text: 'RolePermission entity mapping, IMemoryCache-backed IPermissionService with automatic invalidation, and JWT access token permission claims enrichment.',
+        text: 'IMemoryCache-backed IPermissionService with automatic cache invalidation, JWT permission claims enrichment, and PBAC endpoints in UsersController.',
       },
       {
         type: 'Added',
-        text: 'PBAC management endpoints in UsersController and interactive Role Permissions Matrix in Users.razor with permission-filtered sidebar navigation.',
+        text: 'Interactive Role Permissions Matrix in Users.razor, permission-filtered NavMenu.razor, plus PermissionsTests and UsersControllerTests.',
       },
+    ],
+  },
+  {
+    id: 'ca-1-6-1',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.6.1',
+    date: '2026-08-28',
+    title: 'Hangfire Clean Architecture Refactoring',
+    summary:
+      'Refactored Hangfire background job examples to separate Application contracts (IExampleJob) from Shared Infrastructure implementations (ExampleJob).',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/blob/main/CHANGELOG.md',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.6.1',
+    changes: [
+      {
+        type: 'Changed',
+        text: 'Extracted job definitions to IExampleJob in Application and placed concrete job logic inside ExampleJob in Shared Infrastructure.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-6-0',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.6.0',
+    date: '2026-08-13',
+    title: 'MassTransit Message Bus Integration',
+    summary:
+      'Added CleanArchitecture.Infrastructure.Messaging with switchable InMemory, RabbitMQ, and ActiveMQ transports and auto-discovered consumers.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/blob/main/CHANGELOG.md',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.6.0',
+    changes: [
       {
         type: 'Added',
-        text: 'Automated PermissionsTests unit tests and UsersControllerTests integration tests validating 403 Forbidden enforcement and dynamic updates.',
+        text: 'MassTransit v8 event bus in Infrastructure.Messaging with single-config transport switching (InMemory, RabbitMQ, ActiveMQ), enable/disable toggle, and IEventBus abstraction.',
+      },
+      {
+        type: 'Changed',
+        text: 'Updated CreateProductCommandHandler, docker-compose.yml, Dockerfile, and appsettings.json for messaging support.',
+      },
+    ],
+  },
+  {
+    id: 'scaffolder-2026-06-03',
+    productSlug: 'clean-architecture-scaffolder',
+    productName: 'MinimDev Clean Architecture Scaffolder',
+    version: 'commit e32c390',
+    date: '2026-06-03',
+    title: 'Custom Foreign Keys, UI Theme Refresh & File Overwrite Option',
+    summary:
+      'Added custom foreign/principal key EF mappings, file overwrite controls, UI theme update, and CQRS template fixes.',
+    sourceLabel: 'GitHub Commits',
+    githubUrl:
+      'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder/commit/e32c390',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Added support for custom foreign keys and principal keys in EF Core mappings, updated UI theme, and added overwrite existing files option.',
+      },
+      {
+        type: 'Fixed',
+        text: 'Resolved code generation bugs in CQRS handlers and entity templates.',
+      },
+    ],
+  },
+  {
+    id: 'scaffolder-2026-05-28',
+    productSlug: 'clean-architecture-scaffolder',
+    productName: 'MinimDev Clean Architecture Scaffolder',
+    version: 'commit da8a857',
+    date: '2026-05-28',
+    title: 'Initial MAUI Blazor Hybrid Scaffolder, Roslyn & Scriban Engine',
+    summary:
+      'Initial open-source commit of ArchStudio with Roslyn DbSet & HasQueryFilter auto-injection, Clean Architecture CQRS templates, and User Guide.',
+    sourceLabel: 'GitHub Commits',
+    githubUrl:
+      'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder/commit/da8a857',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Core .NET MAUI Blazor Hybrid desktop app setup, Roslyn + Scriban code generation services, Clean Architecture CQRS templates, README, and User Guide.',
+      },
+      {
+        type: 'Fixed',
+        text: 'Aligned injected DbSet properties and positioned HasQueryFilter cleanly before base.OnModelCreating for soft-deletable entities.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-5-3',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.5.3',
+    date: '2026-05-26',
+    title: 'General Template Maintenance & Bug Fixes',
+    summary: 'Minor updates, bug fixes, and general template refinements.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/compare/v1.5.2...v1.5.3',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.5.3',
+    changes: [
+      {
+        type: 'Changed',
+        text: 'Minor updates, bug fixes, and general template improvements.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-5-2',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.5.2',
+    date: '2026-04-29',
+    title: 'Offline Local Scalar UI & Swashbuckle v10 Support',
+    summary:
+      'Hosted scalar.js locally for offline compatibility, updated Swashbuckle v10 security scheme syntax, and stabilized Hangfire in Testing environment.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/compare/v1.5.1...v1.5.2',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.5.2',
+    changes: [
+      {
+        type: 'Changed',
+        text: 'Hosted scalar.js locally instead of relying on external CDNs, updated Swashbuckle v10 OpenApiSecuritySchemeReference syntax, and fixed Hangfire test environment startup.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-5-0',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.5.0',
+    date: '2026-04-16',
+    title: 'Refresh Token Rotation & SQLite In-Memory Integration Tests',
+    summary:
+      'Added rotating Refresh Token endpoints (/refresh, /revoke), silent WebUI 401 refresh, and CustomWebApplicationFactory SQLite integration tests.',
+    sourceLabel: 'GitHub',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/compare/v1.4.0...v1.5.0',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Refresh Token rotation system (POST /api/v1/Auth/refresh and /revoke) persisted in IdentityDB plus CustomWebApplicationFactory SQLite in-memory integration test suite.',
+      },
+      {
+        type: 'Changed',
+        text: 'Refactored TokenService and AuthorizationMessageHandler in WebUI for automatic silent refresh on 401 responses.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-4-0',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.4.0',
+    date: '2026-04-06',
+    title: 'Mapster Auto-Scan Integration & WebUI Overhaul',
+    summary:
+      'Integrated Mapster IRegister auto-scan mapping, ProjectToType query projections, and a modernized MudBlazor User Management UI.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/compare/v1.3.1...v1.4.0',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.4.0',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Mapster IRegister auto-scan configuration, ProductMappingConfig, and refreshed WebUI dashboard.',
+      },
+      {
+        type: 'Fixed',
+        text: 'Migrated page-level @attribute [Authorize] to <AuthorizeView> and fixed Users.razor child context ambiguity.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-2-0',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.2.0',
+    date: '2026-02-20',
+    title: 'Visual Studio Full Support & Automated NuGet Publishing CI',
+    summary:
+      'Added .template.config/ide.host.json for Visual Studio New Project dialog, GitHub Actions CI & NuGet publish workflows, MIT LICENSE, and CHANGELOG.md.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/compare/v1.1.5...v1.2.0',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.2.0',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Visual Studio ide.host.json support, GitHub Actions CI & automated NuGet publish workflow, MIT LICENSE, and CHANGELOG.md.',
+      },
+    ],
+  },
+  {
+    id: 'ca-1-0-0',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.0.0',
+    date: '2026-01-20',
+    title: 'Initial Open-Source Release',
+    summary:
+      'Initial NuGet and GitHub release establishing the Clean Architecture layered template, CQRS, EF Core, Identity + JWT, FluentValidation, Scalar UI, Docker, and xUnit tests.',
+    sourceLabel: 'GitHub & NuGet',
+    githubUrl:
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/releases/tag/v1.0.0',
+    nugetUrl:
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.0.0',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Clean Architecture solution structure (Domain, Application, Infrastructure, Presentation), EF Core SQL Server, ASP.NET Core Identity + JWT, FluentValidation, Scalar UI, Health Checks, Soft Delete, Audit Trail, Docker, and xUnit tests.',
       },
     ],
   },
@@ -661,10 +948,10 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     status: 'Active',
     title: 'Multi-Database Provider Options & Expanded Test Coverage',
     description:
-      'Continue strengthening the .NET 10 Clean Architecture baseline with flexible database provider choices, container polish, and updated Visual Studio 2026 & CLI experience.',
+      'Continue strengthening the .NET 10 Clean Architecture baseline with flexible database provider choices, container polish, and updated Visual Studio 2022/2026 & CLI experience.',
     deliverables: [
       'Streamlined database provider switching alongside EF Core 10 Multi-DbContext',
-      'Expanded automated integration test scenarios across PBAC, messaging, and audit trails',
+      'Expanded automated integration test scenarios across PBAC, MassTransit, and audit trails',
       'Ongoing .NET 10 SDK & NuGet package maintenance releases',
     ],
   },
@@ -674,13 +961,13 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     productName: 'MinimDev Clean Architecture Scaffolder',
     productSlug: 'clean-architecture-scaffolder',
     status: 'In Progress',
-    title: 'Template v1.9+ Alignment, Relationships & Scriban Presets',
+    title: 'Tagged Releases, Diff Preview & Multi-Entity Batch Scaffolding',
     description:
-      'Keep ArchStudio tightly aligned with Minimdev.CleanArchitecture.Template v1.9+ (ValueTask source-generated mediator & PBAC attributes) while expanding entity modeling.',
+      'Build on the v1.9.0 template alignment and full-stack MudBlazor WebUI generation with tagged desktop installers and dry-run file previews.',
     deliverables: [
-      'Default Scriban templates updated for ValueTask<TResult> Mediator & [HasPermission] guards',
-      'Relational property modeling & dry-run diff preview before writing files',
-      'Pre-packaged desktop release builds alongside source builds',
+      'Versioned GitHub Releases with pre-packaged desktop binaries alongside source builds',
+      'Dry-run diff preview before writing or overwriting generated C# and Razor files',
+      'Dedicated CHANGELOG.md tracking versioned ArchStudio releases',
     ],
   },
 ];

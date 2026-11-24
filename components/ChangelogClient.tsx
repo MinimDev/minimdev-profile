@@ -2,50 +2,65 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
-  CHANGELOG_RELEASES,
   ROADMAP_MILESTONES,
   type ChangeType,
+  type ChangelogRelease,
 } from '@/lib/products';
 
 type TypeFilter = 'All' | ChangeType;
 
-const CHANGE_TYPES: TypeFilter[] = ['All', 'Added', 'Improved', 'Fixed'];
+const CHANGE_TYPES: TypeFilter[] = ['All', 'Added', 'Changed', 'Fixed'];
 
-export default function ChangelogClient() {
+interface ChangelogClientProps {
+  releases: ChangelogRelease[];
+}
+
+export default function ChangelogClient({ releases }: ChangelogClientProps) {
   const [productFilter, setProductFilter] = useState<string>('all');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('All');
+  const [showPrereleases, setShowPrereleases] = useState<boolean>(false);
+
+  const hasPrereleases = useMemo(
+    () => releases.some((rel) => rel.isPrerelease),
+    [releases]
+  );
 
   const productOptions = useMemo(() => {
     const map = new Map<string, string>();
-    for (const rel of CHANGELOG_RELEASES) {
+    for (const rel of releases) {
       map.set(rel.productSlug, rel.productName);
     }
     return Array.from(map.entries());
-  }, []);
+  }, [releases]);
 
   const filteredReleases = useMemo(() => {
-    return CHANGELOG_RELEASES.filter((release) => {
-      if (productFilter !== 'all' && release.productSlug !== productFilter) {
-        return false;
-      }
-      if (typeFilter !== 'All') {
-        return release.changes.some((c) => c.type === typeFilter);
-      }
-      return true;
-    }).map((release) => ({
-      ...release,
-      changes:
-        typeFilter === 'All'
-          ? release.changes
-          : release.changes.filter((c) => c.type === typeFilter),
-    }));
-  }, [productFilter, typeFilter]);
+    return releases
+      .filter((release) => {
+        if (!showPrereleases && release.isPrerelease) {
+          return false;
+        }
+        if (productFilter !== 'all' && release.productSlug !== productFilter) {
+          return false;
+        }
+        if (typeFilter !== 'All') {
+          return release.changes.some((c) => c.type === typeFilter);
+        }
+        return true;
+      })
+      .map((release) => ({
+        ...release,
+        changes:
+          typeFilter === 'All'
+            ? release.changes
+            : release.changes.filter((c) => c.type === typeFilter),
+      }));
+  }, [releases, productFilter, typeFilter, showPrereleases]);
 
   const typeLabelColor = (t: ChangeType) => {
     if (t === 'Added') return 'text-emerald-700 font-semibold';
-    if (t === 'Improved') return 'text-blue-800 font-semibold';
+    if (t === 'Changed') return 'text-blue-800 font-semibold';
     return 'text-amber-700 font-semibold';
   };
 
@@ -53,9 +68,9 @@ export default function ChangelogClient() {
     <div className="space-y-16">
       {/* Release Timeline Section */}
       <section className="space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
           <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-lg">
               <button
                 type="button"
                 onClick={() => setProductFilter('all')}
@@ -101,9 +116,24 @@ export default function ChangelogClient() {
             </div>
           </div>
 
-          <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap">
-            {filteredReleases.length} {filteredReleases.length === 1 ? 'release' : 'releases'}
-          </span>
+          <div className="flex flex-wrap items-center gap-4">
+            {hasPrereleases && (
+              <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none whitespace-nowrap">
+                <input
+                  type="checkbox"
+                  checked={showPrereleases}
+                  onChange={(e) => setShowPrereleases(e.target.checked)}
+                  className="rounded border-slate-300 text-blue-800 focus:ring-blue-800"
+                />
+                <span>Include prereleases</span>
+              </label>
+            )}
+
+            <span className="text-xs text-slate-500 tabular-nums whitespace-nowrap">
+              {filteredReleases.length}{' '}
+              {filteredReleases.length === 1 ? 'entry' : 'entries'}
+            </span>
+          </div>
         </div>
 
         {filteredReleases.length === 0 ? (
@@ -129,16 +159,53 @@ export default function ChangelogClient() {
                 key={release.id}
                 className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-12 gap-6"
               >
-                <div className="md:col-span-4 space-y-1.5">
-                  <p className="text-sm font-mono font-semibold text-slate-900 tabular-nums">
-                    {release.version}
-                  </p>
+                <div className="md:col-span-4 space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <p className="text-sm font-mono font-semibold text-slate-900 tabular-nums">
+                      {release.version}
+                    </p>
+                    {release.isPrerelease && (
+                      <span className="text-xs font-medium text-amber-700">
+                        · Prerelease
+                      </span>
+                    )}
+                  </div>
+
                   <p className="text-xs text-slate-500 font-mono tabular-nums">
                     {release.date}
                   </p>
-                  <p className="text-xs text-slate-600 pt-1">
+
+                  <Link
+                    href={`/products/${release.productSlug}`}
+                    className="block text-xs font-medium text-slate-700 hover:text-blue-800 transition-colors pt-0.5"
+                  >
                     {release.productName}
-                  </p>
+                  </Link>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
+                    {release.githubUrl && (
+                      <a
+                        href={release.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-slate-600 hover:text-blue-800 transition-colors"
+                      >
+                        <span>GitHub</span>
+                        <ArrowUpRight className="w-3 h-3 text-slate-400" />
+                      </a>
+                    )}
+                    {release.nugetUrl && (
+                      <a
+                        href={release.nugetUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 text-slate-600 hover:text-blue-800 transition-colors"
+                      >
+                        <span>NuGet</span>
+                        <ArrowUpRight className="w-3 h-3 text-slate-400" />
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <div className="md:col-span-8 space-y-4">
@@ -146,9 +213,11 @@ export default function ChangelogClient() {
                     <h3 className="text-lg font-semibold text-slate-900">
                       {release.title}
                     </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed mt-1">
-                      {release.summary}
-                    </p>
+                    {release.summary && release.summary !== release.title && (
+                      <p className="text-sm text-slate-600 leading-relaxed mt-1">
+                        {release.summary}
+                      </p>
+                    )}
                   </div>
 
                   <ul className="space-y-2.5 text-sm text-slate-700">
