@@ -1,0 +1,6 @@
+{
+  "name": "MinimDev",
+  "description": "Production-grade .NET templates, open-source developer libraries, and interactive architecture documentation by MinimDev.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
