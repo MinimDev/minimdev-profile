@@ -1,36 +1,42 @@
 ---
-title: Observability, Resilience & Jobs
-description: Production-ready OpenTelemetry tracing, Serilog structured logging, Polly HTTP resilience, Rate Limiting, and Hangfire background jobs.
+title: Messaging, Audit Trail & Observability
+description: Switchable MassTransit event bus, automated JSON property audit diffing, reactive in-app notifications, 100% offline Scalar UI, Hangfire jobs, and OpenTelemetry.
 section: Guides
 order: 5
-updatedAt: "2026-03-14"
+updatedAt: "2026-10-30"
 ---
 
-## Structured Logging with Serilog
+## Switchable Event Bus with MassTransit
 
-The template ships with **Serilog** pre-configured for both structured **Console** output (ideal for Docker & Dokploy log streams) and rolling **File** sinks for local diagnostics. Request correlation IDs are attached automatically so every SQL query and handler log can be traced back to a single HTTP request.
+`Infrastructure.Messaging` configures **MassTransit** so your solution can start with **InMemory** transport during local development and switch to **RabbitMQ** or **ActiveMQ** in production without rewriting consumers.
 
-## OpenTelemetry Instrumentation
-
-Distributed traces and runtime metrics are wired through `OpenTelemetry.Extensions.Hosting` covering ASP.NET Core requests, outbound `HttpClient` calls, and Entity Framework Core commands. Export telemetry over OTLP to Jaeger, Grafana Tempo, Seq, or Aspire Dashboard by setting `OTEL_EXPORTER_OTLP_ENDPOINT`.
-
-## Polly HTTP Resilience & Rate Limiting
-
-External HTTP clients use `Microsoft.Extensions.Http.Resilience` backed by Polly v8:
-
-- **Exponential Backoff Retries** for transient 5xx and network faults
-- **Circuit Breakers** to shed failing downstream dependencies cleanly
-- **Attempt & Total Timeouts** preventing thread-pool starvation
-
-Incoming traffic is guarded by ASP.NET Core **Rate Limiting** policies (fixed window and sliding window presets) alongside **Response Caching** for read-heavy endpoints.
-
-## Background Jobs with Hangfire
-
-Long-running workflows—such as transactional emails, webhook deliveries, or nightly reconciliation—are offloaded to **Hangfire** backed by SQL Server storage.
+Domain events published by `DomainEventPublishingBehaviour` are automatically picked up by discovered consumers:
 
 ```csharp
-backgroundJobClient.Enqueue<IInvoiceMailer>(
-    mailer => mailer.SendReceiptAsync(invoice.Id, CancellationToken.None));
+public sealed class CustomerCreatedConsumer : IConsumer<CustomerCreatedEvent>
+{
+    public Task Consume(ConsumeContext<CustomerCreatedEvent> context)
+    {
+        // React asynchronously (e.g., enqueue email or trigger in-app notification)
+        return Task.CompletedTask;
+    }
+}
 ```
 
-Always protect the `/hangfire` dashboard behind an authenticated administrator authorization filter before deploying to production.
+## Automated JSON Audit Diffing
+
+`AuditableEntityInterceptor` inside `Infrastructure.Persistence` records structured property-level diffs (`OldValues` vs `NewValues` in JSON) whenever tracked entities change. Administrators can inspect history in the MudBlazor **AuditLogs** page using a side-by-side JSON diff modal with action filter chips and user search.
+
+## Reactive In-App Notifications & Hangfire
+
+`Infrastructure.Shared` provides Dynamic `AppSettings`, **Hangfire** background job processing, and **In-App Notifications**. On the Blazor frontend, `NotificationStateService` maintains centralized unread state and pushes instant badge updates across `MainLayout.razor`.
+
+## 100% Offline Scalar OpenAPI UI
+
+Unlike Swagger deployments that rely on external public CDNs, `WebAPI` bundles `scalar.min.js` locally so interactive OpenAPI documentation works out of the box even in air-gapped enterprise intranets.
+
+## Structured Logging, OpenTelemetry & Rate Limiting
+
+- **Serilog**: Pre-configured for structured Console (ideal for Docker & Dokploy log streams) and rolling File sinks.
+- **OpenTelemetry**: Captures distributed traces and metrics across ASP.NET Core requests, outbound HTTP calls, and EF Core commands; export via OTLP by setting `OTEL_EXPORTER_OTLP_ENDPOINT`.
+- **Rate Limiting & API Versioning**: Built-in ASP.NET Core rate-limiting policies protect endpoints alongside `/api/v1/*` route versioning.

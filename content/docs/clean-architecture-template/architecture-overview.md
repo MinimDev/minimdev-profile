@@ -1,50 +1,57 @@
 ---
 title: Architecture Overview
-description: Understand how MinimDev enforces Clean Architecture, Domain-Driven Design, and strict inward-only dependency rules across layers.
+description: Understand how Minimdev.CleanArchitecture.Template enforces inward-only Clean Architecture across Core, four modular Infrastructure projects, and dual WebAPI + MudBlazor WebUI hosts.
 section: Architecture
 order: 2
-updatedAt: "2026-03-14"
+updatedAt: "2026-10-30"
 ---
 
 ## The Dependency Rule
 
-Every architectural boundary in `Minimdev.CleanArchitecture.Template` obeys one non-negotiable constraint: **source code dependencies must always point inward**. Outer infrastructure concerns (SQL Server, Entity Framework Core, HTTP transport, Hangfire) implement abstractions owned by the Application and Domain core.
+Every architectural boundary in `Minimdev.CleanArchitecture.Template` obeys one strict rule: **source code dependencies must always point inward**. Outer infrastructure concerns (EF Core 10, ASP.NET Identity, MassTransit, Hangfire, HTTP) implement interfaces defined in Core.
 
-| Layer | Allowed Project References | Forbidden Dependencies |
+| Layer | Projects | Allowed Project References |
 | --- | --- | --- |
-| **Domain** | None | EF Core, ASP.NET Core, HTTP clients, serialization SDKs |
-| **Application** | Domain | Database drivers, concrete email/storage SDKs, HTTP context |
-| **Infrastructure** | Application, Domain | Presentation controllers, UI components |
-| **Presentation** | Application, Infrastructure (DI wiring only) | Direct SQL queries or business rule duplication |
+| **Domain** | `src/Core/{Name}.Domain` | None (**0 project references & 0 external NuGet packages**) |
+| **Application** | `src/Core/{Name}.Application` | `Domain` |
+| **Infrastructure** | `Persistence`, `Identity`, `Shared`, `Messaging` | `Application`, `Domain` |
+| **Presentation** | `WebAPI` and `WebUI` (Blazor Server + MudBlazor) | `WebAPI` wires `Application` + `Infrastructure`; `WebUI` calls `WebAPI` via HTTP REST Client |
 
-## Why Domain-Driven Design
+## Pure Domain Layer (Zero Packages)
 
-Instead of spreading validation and state mutation across anemic service classes, entities protect their own invariants through private setters and explicit factory or domain methods.
+Unlike templates that leak third-party mediator interfaces (`INotification`) into domain entities, `src/Core/{Name}.Domain` has **zero external NuGet package references**. Entities raise framework-agnostic `IDomainEvent` contracts and protect their invariants with private setters and explicit factory methods.
 
 ```csharp
-public sealed class Invoice : BaseAuditableEntity
+public sealed class Product : BaseAuditableEntity
 {
-    public InvoiceStatus Status { get; private set; } = InvoiceStatus.Draft;
+    public string Name { get; private set; } = string.Empty;
+    public decimal Price { get; private set; }
 
-    public void FinalizeInvoice()
+    public static Product Create(string name, decimal price)
     {
-        if (Status != InvoiceStatus.Draft)
-            throw new DomainException("Only draft invoices can be finalized.");
+        if (string.IsNullOrWhiteSpace(name))
+            throw new DomainException("Product name is required.");
 
-        Status = InvoiceStatus.Finalized;
-        AddDomainEvent(new InvoiceFinalizedEvent(Id));
+        var product = new Product { Name = name.Trim(), Price = price };
+        product.AddDomainEvent(new ProductCreatedEvent(product.Id, product.Name));
+        return product;
     }
 }
 ```
 
-## Vertical Feature Slices Inside Application
+## Modular Infrastructure Split
 
-Within the `Application` project, commands, queries, validators, and DTOs are organized by business feature rather than by technical file type. When modifying an `Orders` capability, every related request, handler, and FluentValidation rule sits in the same folder.
+Instead of packing every integration into one monolithic project, Infrastructure is split into four focused assemblies:
 
-## Testing Strategy
+1. **`Infrastructure.Persistence`**: EF Core 10, Multi-DbContext, `AuditableEntityInterceptor` with automated JSON property diffing (`OldValues` vs `NewValues`), Unit of Work, and repositories.
+2. **`Infrastructure.Identity`**: ASP.NET Core Identity, Enterprise PBAC (`PermissionPolicyProvider`, `PermissionAuthorizationHandler`, `IPermissionService`), JWT `TokenService`, and Refresh Token rotation.
+3. **`Infrastructure.Shared`**: Dynamic `AppSettings`, reactive In-App Notifications, and Hangfire background jobs.
+4. **`Infrastructure.Messaging`**: Switchable MassTransit Event Bus supporting InMemory, RabbitMQ, or ActiveMQ transports.
 
-Because `Domain` and `Application` depend on zero external infrastructure packages:
+## 3-Tier Automated Testing Pyramid
 
-- **Domain unit tests** run in milliseconds without mocks or test databases.
-- **Application handler tests** substitute `IApplicationDbContext` or run against fast isolated containers.
-- **Presentation integration tests** boot the full pipeline using `WebApplicationFactory<Program>`.
+The solution includes **39 automated tests** across three dedicated test projects:
+
+- **`Domain.UnitTests`**: Fast domain invariant and business rule tests with zero I/O.
+- **`Application.UnitTests`**: CQRS handler, validation, and PBAC permission unit tests (`PermissionsTests`).
+- **`Application.IntegrationTests`**: End-to-end API tests powered by `CustomWebApplicationFactory` and **SQLite In-Memory**—requiring zero SQL Server setup locally or in CI pipelines.

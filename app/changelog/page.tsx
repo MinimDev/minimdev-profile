@@ -4,7 +4,7 @@ import ChangelogClient from '@/components/ChangelogClient';
 export const metadata: Metadata = {
   title: 'Changelog & Roadmap',
   description:
-    'Release notes, version history, and public multi-product roadmap across MinimDev .NET templates and developer tooling.',
+    'Release notes, version history, and product roadmap for Minimdev.CleanArchitecture.Template and MinimDev Clean Architecture Scaffolder.',
 };
 
 export default function ChangelogPage() {
@@ -18,8 +18,8 @@ export default function ChangelogPage() {
           Changelog &amp; Product Roadmap
         </h1>
         <p className="text-base text-slate-600 leading-relaxed">
-          Track versioned changes across MinimDev NuGet packages and inspect upcoming milestones
-          for new templates, standalone Roslyn libraries, and Dokploy blueprints.
+          Track versioned releases for Minimdev.CleanArchitecture.Template and MinimDev Clean
+          Architecture Scaffolder (ArchStudio), along with active engineering milestones.
         </p>
       </div>
 

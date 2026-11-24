@@ -10,14 +10,14 @@ function sanitizeProjectName(raw: string): string {
     .trim()
     .replace(/[^a-zA-Z0-9._-]/g, '')
     .replace(/^[0-9._-]+/, '');
-  return cleaned || 'MyProject';
+  return cleaned || 'MyCompany.OrderService';
 }
 
 export default function CliGenerator() {
-  const [projectNameInput, setProjectNameInput] = useState('Acme.Commerce');
+  const [projectNameInput, setProjectNameInput] = useState('MyCompany.OrderService');
   const [customOutputDir, setCustomOutputDir] = useState('');
   const [mode, setMode] = useState<CommandMode>('full');
-  const [includeMigrations, setIncludeMigrations] = useState(true);
+  const [includeBuildAndTest, setIncludeBuildAndTest] = useState(true);
   const [includeRunStep, setIncludeRunStep] = useState(true);
   const [copied, setCopied] = useState(false);
 
@@ -35,7 +35,7 @@ export default function CliGenerator() {
     const lines: string[] = [];
 
     if (mode === 'install') {
-      lines.push('# Install or update MinimDev Clean Architecture from NuGet');
+      lines.push('# Install or update Minimdev.CleanArchitecture.Template from NuGet');
       lines.push('dotnet new install Minimdev.CleanArchitecture.Template');
       return lines.join('\n');
     }
@@ -44,46 +44,48 @@ export default function CliGenerator() {
       lines.push('# 1. Install the .NET 10 template package from NuGet');
       lines.push('dotnet new install Minimdev.CleanArchitecture.Template');
       lines.push('');
-      lines.push('# 2. Scaffold the Clean Architecture solution');
+      lines.push('# 2. Scaffold your new enterprise Clean Architecture solution');
     }
 
-    lines.push(
-      `dotnet new cleanarch -n ${safeProjectName} -o ${outputDir}`
-    );
+    lines.push(`dotnet new cleanarch -n ${safeProjectName} -o ${outputDir}`);
 
     if (mode === 'full') {
       lines.push(`cd ${outputDir}`);
 
-      if (includeMigrations) {
+      if (includeBuildAndTest) {
         lines.push('');
-        lines.push('# 3. Apply EF Core migrations (Application + Identity contexts)');
-        lines.push(
-          `dotnet ef database update --project src/${safeProjectName}.Infrastructure --startup-project src/${safeProjectName}.Api --context ApplicationDbContext`
-        );
-        lines.push(
-          `dotnet ef database update --project src/${safeProjectName}.Infrastructure --startup-project src/${safeProjectName}.Api --context IdentityDbContext`
-        );
+        lines.push('# 3. Build and run all 39 automated unit & SQLite in-memory integration tests');
+        lines.push('dotnet build');
+        lines.push('dotnet test');
       }
 
       if (includeRunStep) {
         lines.push('');
-        lines.push('# 4. Run API and open Scalar OpenAPI docs at /scalar/v1');
-        lines.push(`dotnet run --project src/${safeProjectName}.Api`);
+        lines.push('# 4. Launch WebAPI (Offline Scalar UI) or full Docker Compose stack');
+        lines.push(`dotnet run --project src/Presentation/${safeProjectName}.WebAPI`);
       }
     }
 
     return lines.join('\n');
-  }, [safeProjectName, outputDir, mode, includeMigrations, includeRunStep]);
+  }, [safeProjectName, outputDir, mode, includeBuildAndTest, includeRunStep]);
 
   const solutionNodes = useMemo(
     () => [
-      { path: `${outputDir}/`, role: 'Solution root' },
-      { path: `├── ${safeProjectName}.sln`, role: 'Visual Studio / Rider solution' },
-      { path: '└── src/', role: 'Clean Architecture projects' },
-      { path: `    ├── ${safeProjectName}.Domain/`, role: 'Entities, Value Objects, Events' },
-      { path: `    ├── ${safeProjectName}.Application/`, role: 'CQRS, Source-Gen Mediator, Validators' },
-      { path: `    ├── ${safeProjectName}.Infrastructure/`, role: 'Dual EF Core, JWT, Hangfire, Polly' },
-      { path: `    └── ${safeProjectName}.Api/`, role: 'Endpoints, Scalar UI, Health Checks' },
+      { path: `${outputDir}/`, role: 'Solution root + Dockerfile & docker-compose.yml' },
+      { path: `├── ${safeProjectName}.sln`, role: 'Visual Studio 2022/2026 & Rider solution' },
+      { path: '├── src/Core/', role: 'Domain (0 packages) & Application (CQRS, Mediator)' },
+      {
+        path: '├── src/Infrastructure/',
+        role: 'Persistence, Identity (PBAC), Shared, Messaging',
+      },
+      {
+        path: '├── src/Presentation/',
+        role: 'WebAPI (Offline Scalar, OTel) & WebUI (MudBlazor)',
+      },
+      {
+        path: '└── tests/',
+        role: '39 Unit & SQLite In-Memory Integration Tests',
+      },
     ],
     [outputDir, safeProjectName]
   );
@@ -99,10 +101,10 @@ export default function CliGenerator() {
   };
 
   const handleReset = () => {
-    setProjectNameInput('Acme.Commerce');
+    setProjectNameInput('MyCompany.OrderService');
     setCustomOutputDir('');
     setMode('full');
-    setIncludeMigrations(true);
+    setIncludeBuildAndTest(true);
     setIncludeRunStep(true);
   };
 
@@ -114,7 +116,7 @@ export default function CliGenerator() {
             Interactive dotnet new CLI Builder
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Configure your namespace and workflow steps to generate ready-to-run .NET 10 scaffolding commands.
+            Configure your namespace and workflow steps to generate valid .NET 10 scaffolding commands.
           </p>
         </div>
         <div className="flex items-center gap-1 p-1 bg-slate-200/70 rounded-lg self-start sm:self-auto">
@@ -156,7 +158,7 @@ export default function CliGenerator() {
               value={projectNameInput}
               onChange={(e) => setProjectNameInput(e.target.value)}
               disabled={mode === 'install'}
-              placeholder="Acme.Commerce"
+              placeholder="MyCompany.OrderService"
               className="w-full px-3.5 py-2 text-sm font-mono text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-800 focus:ring-2 focus:ring-blue-800/15 disabled:bg-slate-50 disabled:text-slate-400"
             />
             {projectNameInput !== safeProjectName && mode !== 'install' && (
@@ -192,14 +194,14 @@ export default function CliGenerator() {
               <label className="flex items-start gap-2.5 text-sm text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
-                  checked={includeMigrations}
-                  onChange={(e) => setIncludeMigrations(e.target.checked)}
+                  checked={includeBuildAndTest}
+                  onChange={(e) => setIncludeBuildAndTest(e.target.checked)}
                   className="mt-1 rounded border-slate-300 text-blue-800 focus:ring-blue-800"
                 />
                 <span>
-                  EF Core database migrations
+                  Build &amp; run 39 automated tests
                   <span className="block text-xs text-slate-500">
-                    Updates both ApplicationDbContext and IdentityDbContext
+                    SQLite in-memory integration tests require zero SQL Server setup
                   </span>
                 </span>
               </label>
@@ -212,9 +214,9 @@ export default function CliGenerator() {
                   className="mt-1 rounded border-slate-300 text-blue-800 focus:ring-blue-800"
                 />
                 <span>
-                  Launch API &amp; Scalar OpenAPI UI
+                  Launch WebAPI &amp; Offline Scalar UI
                   <span className="block text-xs text-slate-500">
-                    Starts Presentation host with /scalar/v1 and /health
+                    Starts src/Presentation/{safeProjectName}.WebAPI
                   </span>
                 </span>
               </label>

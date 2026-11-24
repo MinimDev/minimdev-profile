@@ -1,43 +1,50 @@
 ---
-title: Authentication & Dual DbContexts
-description: Configure JWT bearer tokens, rotating refresh tokens, and isolated Application vs ASP.NET Core Identity Entity Framework contexts.
+title: PBAC Security & Identity
+description: Configure Enterprise Permission-Based Access Control (PBAC), dynamic policy synthesis, JWT permission claims enrichment, Refresh Token rotation, and multi-DbContext separation.
 section: Guides
 order: 4
-updatedAt: "2026-03-14"
+updatedAt: "2026-10-30"
 ---
 
-## Dual Entity Framework Core Contexts
+## Enterprise PBAC (Permission-Based Access Control)
 
-`Minimdev.CleanArchitecture.Template` intentionally separates persistence into two distinct EF Core contexts:
+Instead of hardcoding brittle role strings such as `[Authorize(Roles = "Admin")]`, `Minimdev.CleanArchitecture.Template` implements granular **Permission-Based Access Control (PBAC)** introduced in **v1.7.0**.
 
-1. **`ApplicationDbContext`**: Owns core business aggregates, audit fields, and domain tables.
-2. **`IdentityDbContext`**: Owns ASP.NET Core Identity tables (`AspNetUsers`, `AspNetRoles`, claims) alongside persisted `RefreshTokens`.
+### Declarative Endpoint Protection
 
-Separating these contexts keeps domain migrations clean, prevents identity schema changes from colliding with business tables, and allows you to move Identity to an independent database or service as your platform scales.
+Guard REST API controllers and actions with module-scoped permission constants defined in `Application.Common.Security.Permissions` (`Products`, `Users`, `AuditLogs`, `AppSettings`, `Notifications`):
 
-## JWT Access Tokens & Refresh Token Rotation
-
-Short-lived JWT access tokens (default 15 minutes) minimize exposure if a token is intercepted, while opaque refresh tokens stored in `IdentityDbContext` support seamless session renewal and immediate revocation.
-
-### Authentication Lifecycle
-
-1. Client posts credentials to `/api/auth/login`.
-2. Server validates credentials via `UserManager<ApplicationUser>` and returns a signed JWT plus a newly issued refresh token.
-3. When the JWT expires, the client calls `/api/auth/refresh`.
-4. Server revokes the previous refresh token, persists a replacement token, and issues a fresh access token pair.
-
-### Configuration Keys
-
-Configure token signing parameters via environment variables or user secrets—never commit production signing keys to Git:
-
-```json
+```csharp
+[HttpPost]
+[HasPermission(Permissions.Products.Create)]
+public async Task<IActionResult> Create([FromBody] CreateProductCommand command)
 {
-  "Jwt": {
-    "Issuer": "https://api.minimdev.com",
-    "Audience": "minimdev-clients",
-    "SigningKey": "SET_VIA_ENVIRONMENT_SECRET_MIN_32_CHARS",
-    "AccessTokenExpirationMinutes": 15,
-    "RefreshTokenExpirationDays": 14
-  }
+    var result = await _mediator.Send(command);
+    return result.IsSuccess ? Ok(result) : BadRequest(result);
 }
 ```
+
+### How Dynamic Policy Evaluation Works
+
+- **`PermissionPolicyProvider`**: Implements `IAuthorizationPolicyProvider` to synthesize authorization policies on demand—no manual policy registration boilerplate in `Program.cs`.
+- **`PermissionAuthorizationHandler`**: Evaluates `PermissionRequirement` with automatic superadmin bypass for users in the `"Admin"` role.
+- **`IPermissionService` + `IMemoryCache`**: Caches role-to-permission mappings (`RolePermission` entity with unique `(RoleName, Permission)` index) with a 15-minute TTL and automatic cache invalidation whenever permissions are updated.
+- **JWT Claims Enrichment**: `TokenService` embeds active `"permission"` claims directly into JWT access tokens during login and refresh so incoming API requests avoid redundant database roundtrips.
+
+### PBAC Management Endpoints & WebUI Matrix
+
+Manage role permissions via API or visually inside the Blazor Server **WebUI** (`Users.razor`):
+
+- `GET /api/v1/Users/permissions` — Returns all system permissions grouped by functional module.
+- `GET /api/v1/Users/roles/{roleName}/permissions` — Returns active permissions assigned to a role.
+- `PUT /api/v1/Users/roles/{roleName}/permissions` — Updates permissions for a role and invalidates cache.
+
+In `WebUI`, the **Role Permissions Matrix** provides per-module accordions, toggle-all controls, unsaved-change indicators, and dynamic sidebar menu filtering via `TokenProvider.HasPermission(...)`.
+
+## Multi-DbContext & Refresh Token Rotation
+
+Persistence and Identity live in dedicated Infrastructure projects (`Infrastructure.Persistence` and `Infrastructure.Identity`) with isolated DbContexts:
+
+1. **Short-lived JWT Access Tokens** paired with opaque rotating **Refresh Tokens**.
+2. **Silent 401 Refresh in WebUI**: `AuthorizedHttpClient` automatically refreshes expired access tokens on `401 Unauthorized` responses to prevent abrupt UI lockouts.
+3. **Secret Safety**: Provide JWT signing keys via environment variables or user secrets—never commit production keys to Git.

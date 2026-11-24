@@ -88,11 +88,13 @@ export async function fetchProductLiveStats(
       entry.id?.toLowerCase() === product.nugetPackageId?.toLowerCase()
   ) ?? nugetData?.data?.[0];
 
+  const expectsNuget = Boolean(product.nugetPackageId);
+  const expectsGithub = Boolean(product.githubRepo);
   const hasNuget = typeof matchedNuget?.totalDownloads === 'number';
   const hasGithub = typeof githubData?.stargazers_count === 'number';
 
   let source: 'live' | 'partial' | 'fallback' = 'fallback';
-  if (hasNuget && hasGithub) {
+  if ((!expectsNuget || hasNuget) && (!expectsGithub || hasGithub) && (hasNuget || hasGithub)) {
     source = 'live';
   } else if (hasNuget || hasGithub) {
     source = 'partial';

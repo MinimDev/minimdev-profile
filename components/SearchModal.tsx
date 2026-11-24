@@ -225,7 +225,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     No matching documentation or products
                   </p>
                   <p className="text-xs text-slate-500">
-                    Try searching for &ldquo;mediator&rdquo;, &ldquo;dokploy&rdquo;, &ldquo;jwt&rdquo;, &ldquo;scalar&rdquo;, or &ldquo;clean architecture&rdquo;.
+                    Try searching for &ldquo;scaffolder&rdquo;, &ldquo;archstudio&rdquo;, &ldquo;dokploy&rdquo;, &ldquo;jwt&rdquo;, &ldquo;scalar&rdquo;, or &ldquo;clean architecture&rdquo;.
                   </p>
                 </div>
               )}

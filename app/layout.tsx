@@ -31,18 +31,18 @@ export const metadata: Metadata = {
     template: '%s | MinimDev',
   },
   description:
-    'Production-grade .NET templates, open-source developer libraries, and interactive architecture documentation by MinimDev.',
+    'Production-grade .NET 10 Clean Architecture template, ArchStudio desktop CQRS scaffolder, and developer documentation by MinimDev.',
   openGraph: {
     title: 'MinimDev — Production .NET Architecture & Developer Tools',
     description:
-      'Production-grade .NET templates, open-source developer libraries, and interactive architecture documentation by MinimDev.',
+      'Production-grade .NET 10 Clean Architecture template, ArchStudio desktop CQRS scaffolder, and developer documentation by MinimDev.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title: 'MinimDev — Production .NET Architecture & Developer Tools',
     description:
-      'Production-grade .NET templates, open-source developer libraries, and interactive architecture documentation by MinimDev.',
+      'Production-grade .NET 10 Clean Architecture template, ArchStudio desktop CQRS scaffolder, and developer documentation by MinimDev.',
   },
 };
 

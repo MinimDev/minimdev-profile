@@ -14,8 +14,8 @@ export default function SiteFooter() {
               MinimDev
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-              Minimalist, production-ready developer templates, libraries, and architectural
-              documentation engineered for modern .NET and self-hosted cloud teams.
+              Minimalist, production-ready .NET 10 Clean Architecture templates, desktop CQRS
+              scaffolding tooling, and clear engineering documentation.
             </p>
           </div>
 
@@ -69,6 +69,14 @@ export default function SiteFooter() {
               </li>
               <li>
                 <Link
+                  href="/docs/clean-architecture-scaffolder/getting-started"
+                  className="hover:text-slate-900 transition-colors"
+                >
+                  ArchStudio Scaffolder
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/docs/clean-architecture-template/dokploy-deployment"
                   className="hover:text-slate-900 transition-colors"
                 >
@@ -88,7 +96,18 @@ export default function SiteFooter() {
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 hover:text-slate-900 transition-colors"
                 >
-                  <span>GitHub</span>
+                  <span>Template Repo</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/MinimDev/minimdev-clean-architecture-scaffolder"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-slate-900 transition-colors"
+                >
+                  <span>Scaffolder Repo</span>
                   <ArrowUpRight className="w-3.5 h-3.5 text-slate-400" />
                 </a>
               </li>

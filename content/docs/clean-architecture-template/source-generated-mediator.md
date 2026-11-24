@@ -1,78 +1,58 @@
 ---
 title: Source-Generated Mediator
-description: Dispatch CQRS commands, queries, and domain notifications at compile time with zero runtime reflection and a free MIT license.
+description: How Minimdev.CleanArchitecture.Template v1.9.0 integrates third-party MIT-licensed martinothamar/Mediator with ValueTask<TResult> handlers and ordered CQRS pipelines.
 section: Architecture
 order: 3
-updatedAt: "2026-03-14"
+updatedAt: "2026-10-30"
 ---
 
 ## Why Compile-Time Source Generation
 
-Traditional .NET mediator implementations rely on runtime assembly scanning and reflection to discover handlers and build delegate pipelines during application startup. `Minimdev.CleanArchitecture.Template` replaces reflection scanning with a **MIT-licensed compile-time source-generated mediator**.
+Traditional .NET mediator implementations rely on runtime assembly scanning and reflection to discover handlers, and some have shifted to dual/commercial licensing. Starting in **v1.9.0**, `Minimdev.CleanArchitecture.Template` integrates the **third-party, 100% free MIT-licensed [`martinothamar/Mediator`](https://github.com/martinothamar/Mediator)** (`Mediator.Abstractions` and `Mediator.SourceGenerator`) library.
 
 ### Key Engineering Advantages
 
-- **Zero Startup Scanning Overhead**: Handler registration and dispatch routing are emitted as static C# during compilation.
-- **Compile-Time Diagnostics**: Missing handlers or mismatched generic signatures fail during `dotnet build` instead of crashing at runtime.
-- **Native AOT & Trimming Friendly**: No dynamic reflection invokes that break ahead-of-time compilation.
-- **Permissive MIT License**: Safe for commercial and enterprise products with zero runtime licensing friction.
+- **Zero Runtime Reflection**: Handler registration and strongly-typed in-process dispatchers are emitted at build time by Roslyn Source Generators.
+- **Low-Allocation `ValueTask<TResult>`**: CQRS handlers and pipeline behaviors return `ValueTask<TResult>`, eliminating unnecessary heap allocations on hot paths.
+- **.NET 10 Native AOT Ready**: Static dispatch wiring stays compatible with Native AOT compilation and trimming.
+- **EF Core Scoped Lifetime Safety**: Configured with `[assembly: MediatorOptions(ServiceLifetime = ServiceLifetime.Scoped)]` to integrate safely with scoped EF Core `DbContext` instances without captive dependencies.
+- **Permissive MIT License**: Safe for commercial and enterprise products with zero licensing keys or royalties.
 
-## Defining a Command and Handler
+## Defining a `ValueTask` Command and Handler
 
-Commands model write operations that mutate system state:
+Commands model write operations that mutate domain state:
 
 ```csharp
+using Mediator;
+
 public sealed record CreateCustomerCommand(
     string FullName,
     string Email
 ) : IRequest<Result<Guid>>;
 
 public sealed class CreateCustomerCommandHandler(
-    IApplicationDbContext context
+    ICustomerRepository repository,
+    IUnitOfWork unitOfWork
 ) : IRequestHandler<CreateCustomerCommand, Result<Guid>>
 {
-    public async Task<Result<Guid>> Handle(
+    public async ValueTask<Result<Guid>> Handle(
         CreateCustomerCommand request,
         CancellationToken cancellationToken)
     {
         var customer = Customer.Register(request.FullName, request.Email);
-        context.Customers.Add(customer);
-        await context.SaveChangesAsync(cancellationToken);
+        await repository.AddAsync(customer, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        return Result.Success(customer.Id);
+        return Result<Guid>.Success(customer.Id);
     }
 }
 ```
 
-## Pipeline Behaviors
+## Built-In CQRS Pipeline Behaviors
 
-Cross-cutting concerns such as **FluentValidation**, structured request logging, and performance timing run as ordered pipeline behaviors around every command or query.
+Every request flows through four ordered pipeline behaviors registered in `Application`:
 
-```csharp
-public sealed class ValidationBehavior<TRequest, TResponse>(
-    IEnumerable<IValidator<TRequest>> validators
-) : IPipelineBehavior<TRequest, TResponse>
-    where TRequest : IRequest<TResponse>
-{
-    public async Task<TResponse> Handle(
-        TRequest request,
-        RequestHandlerDelegate<TResponse> next,
-        CancellationToken cancellationToken)
-    {
-        if (!validators.Any())
-            return await next();
-
-        var context = new ValidationContext<TRequest>(request);
-        var failures = (await Task.WhenAll(
-            validators.Select(v => v.ValidateAsync(context, cancellationToken))))
-            .SelectMany(r => r.Errors)
-            .Where(f => f is not null)
-            .ToList();
-
-        if (failures.Count != 0)
-            throw new ValidationException(failures);
-
-        return await next();
-    }
-}
-```
+1. **`IdempotencyBehaviour`** — Short-circuits duplicate write requests using the `Idempotency-Key` HTTP header.
+2. **`LoggingBehaviour`** — Records structured request logs and execution timing.
+3. **`ValidationBehaviour`** — Runs FluentValidation validators automatically before handlers execute.
+4. **`DomainEventPublishingBehaviour`** — Dispatches domain events collected from entities to the **MassTransit** event bus after database commits succeed.

@@ -176,14 +176,14 @@ export default function ChangelogClient() {
       <section className="space-y-6">
         <div className="space-y-2">
           <h2 className="text-2xl font-semibold tracking-tight text-slate-900">
-            Public Ecosystem Roadmap
+            Product Roadmap
           </h2>
           <p className="text-sm text-slate-600 max-w-2xl">
-            Upcoming capabilities across MinimDev templates, standalone .NET libraries, and self-hosted Dokploy container blueprints.
+            Active and upcoming focus areas for Minimdev.CleanArchitecture.Template and MinimDev Clean Architecture Scaffolder (ArchStudio).
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {ROADMAP_MILESTONES.map((milestone) => (
             <div
               key={milestone.id}

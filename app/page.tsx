@@ -17,7 +17,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span className="font-medium text-slate-900">MinimDev Platform</span>
               <span aria-hidden="true">·</span>
-              <span>.NET 10 Templates &amp; Open-Source Libraries</span>
+              <span>.NET 10 Templates &amp; Scaffolding Tooling</span>
               <span aria-hidden="true">·</span>
               <span>MIT Licensed</span>
             </div>
@@ -27,12 +27,18 @@ export default function HomePage() {
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              MinimDev builds open-source templates, Roslyn source-generated libraries, and
-              clear engineering documentation. Start with{' '}
+              MinimDev builds open-source .NET 10 templates, visual CQRS scaffolding tools like{' '}
+              <Link
+                href="/products/clean-architecture-scaffolder"
+                className="font-medium text-slate-900 hover:text-blue-800 transition-colors"
+              >
+                ArchStudio Scaffolder
+              </Link>
+              , and clear engineering documentation. Start with{' '}
               <span className="font-medium text-slate-900">
                 Minimdev.CleanArchitecture.Template
               </span>{' '}
-              for .NET 10 and ship scalable services faster.
+              and ship scalable services faster.
             </p>
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">
@@ -131,8 +137,8 @@ export default function HomePage() {
               Generate your custom solution command in seconds.
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Customize your solution namespace, output directory, and post-scaffold EF Core
-              migration steps before pasting into your terminal.
+              Customize your solution namespace, output directory, and post-scaffold test and
+              WebAPI run steps before pasting into your terminal.
             </p>
           </div>
 
@@ -148,11 +154,12 @@ export default function HomePage() {
               Built for Multi-Product Scale
             </p>
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance]">
-              One cohesive home for every MinimDev package and guide.
+              One cohesive home for every MinimDev product and guide.
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Every template, standalone Roslyn library, and self-hosting kit shares a unified
-              catalog, Git-backed Markdown documentation engine, and public release changelog.
+              Start with our .NET 10 Clean Architecture template and pair it with ArchStudio
+              Scaffolder—backed by a unified catalog, Git-backed Markdown documentation engine,
+              and public release changelog ready to scale as new products ship.
             </p>
           </div>
           <Link
@@ -188,7 +195,7 @@ export default function HomePage() {
                   <span aria-hidden="true">·</span>
                   <span>{product.ecosystem}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums">{product.version}</span>
+                  <span className="font-mono tabular-nums">v{product.version}</span>
                 </div>
 
                 <h3 className="text-lg font-semibold text-slate-900">

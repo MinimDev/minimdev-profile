@@ -1,4 +1,4 @@
-export type ProductCategory = 'Templates' | 'Libraries' | 'Tooling';
+export type ProductCategory = 'Templates' | 'Tooling';
 export type ProductStatus = 'Stable' | 'In Progress' | 'Planned';
 
 export interface ProductCapability {
@@ -88,158 +88,132 @@ export const PRODUCTS: Product[] = [
     slug: 'clean-architecture-template',
     name: 'Minimdev.CleanArchitecture.Template',
     shortName: 'Clean Architecture Template',
-    tagline: 'Production-ready .NET 10 Clean Architecture & DDD solution template with a compile-time source-generated mediator.',
+    tagline:
+      'Production-ready .NET 10 Clean Architecture solution template with Source-Generated CQRS, PBAC security, MassTransit, Offline Scalar UI, and MudBlazor Server.',
     description:
-      'Bootstrap maintainable enterprise .NET 10 solutions in seconds. Enforces strict inward-only dependencies across Core, Infrastructure, and Presentation layers with zero-reflection CQRS dispatching, dual EF Core contexts, JWT Refresh Token auth, Scalar OpenAPI, Hangfire jobs, Polly resilience, and OpenTelemetry.',
+      'Enterprise ASP.NET Core .NET 10 solution template structured across Core, Infrastructure (Persistence, Identity, Shared, Messaging), and Presentation (WebAPI + MudBlazor WebUI). Integrates the third-party MIT-licensed martinothamar/Mediator source generator with ValueTask handlers, granular Permission-Based Access Control (PBAC), automated JSON audit diffing, real-time notifications, MassTransit messaging, and 39 automated unit & SQLite in-memory integration tests.',
     category: 'Templates',
     ecosystem: '.NET 10 / C#',
     status: 'Stable',
-    version: '1.0.0',
+    version: '1.9.0',
     license: 'MIT',
     githubRepo: 'MinimDev/dotnet-clean-architecture-template',
     githubUrl: 'https://github.com/MinimDev/dotnet-clean-architecture-template',
     nugetPackageId: 'Minimdev.CleanArchitecture.Template',
     nugetUrl: 'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template',
     installCommand: 'dotnet new install Minimdev.CleanArchitecture.Template',
-    createCommand: 'dotnet new cleanarch -n MyProject -o MyProject',
+    createCommand: 'dotnet new cleanarch -n MyCompany.OrderService -o MyCompany.OrderService',
     defaultDocSlug: 'getting-started',
     hasDocs: true,
     isFlagship: true,
     highlights: [
-      '.NET 10 Ready',
-      'Source-Generated Mediator (MIT)',
-      'CQRS & Domain-Driven Design',
-      'Dual EF Core Contexts',
-      'JWT & Refresh Token Flows',
-      'Scalar UI & OpenTelemetry',
+      '.NET 10 & VS 2022/2026',
+      'Source-Gen Mediator (MIT)',
+      'Granular PBAC Security',
+      'Automated JSON Audit Diffing',
+      'MudBlazor Server + Ctrl+K Palette',
+      '100% Offline Scalar UI',
+      '39 Unit & Integration Tests',
     ],
     capabilities: [
       {
         index: '01',
-        title: 'Compile-Time Source-Generated Mediator',
-        summary: 'Zero-reflection CQRS dispatching generated at build time under a permissive MIT license.',
+        title: 'Compile-Time Source-Generated CQRS & Pure Domain',
+        summary:
+          'Integrates third-party MIT-licensed martinothamar/Mediator with ValueTask<TResult> handlers and zero packages in Domain.',
         details:
-          'Eliminates runtime assembly scanning and reflection overhead during startup and request dispatching. Handlers, pipeline behaviors, and notifications are wired statically by Roslyn source generators for predictable latency and Native AOT readiness.',
+          'Handler discovery and dispatch tables are generated at compile time with zero runtime reflection and Native AOT compatibility. Ships with four ordered pipeline behaviors: IdempotencyBehaviour, LoggingBehaviour, ValidationBehaviour (FluentValidation), and DomainEventPublishingBehaviour.',
         featured: true,
       },
       {
         index: '02',
-        title: 'Strict Layered Clean Architecture & DDD',
-        summary: 'Clear boundaries between Domain, Application, Infrastructure, and Presentation projects.',
+        title: 'Enterprise PBAC Security & Refresh Token Rotation',
+        summary:
+          'Granular [HasPermission(...)] authorization with dynamic policy synthesis, IMemoryCache, and JWT claims enrichment.',
         details:
-          'Domain entities, value objects, and domain events stay completely decoupled from ORM, HTTP, or external SDK packages. Dependency inversion keeps business logic portable and fast to unit test.',
+          'Replaces static role strings with dynamic PermissionPolicyProvider and PermissionAuthorizationHandler (including Admin superadmin bypass). Permissions are cached with automatic invalidation, enriched into JWT claims, and managed visually via the WebUI Role Permissions Matrix.',
       },
       {
         index: '03',
-        title: 'Dual EF Core Contexts & Identity Auth',
-        summary: 'Isolated Application and ASP.NET Core Identity DbContexts with JWT + Refresh Token rotation.',
+        title: 'Modular Infrastructure: EF Core 10, MassTransit & Hangfire',
+        summary:
+          'Four focused Infrastructure projects separating Persistence, Identity, Shared services, and switchable Messaging.',
         details:
-          'Separates security tables from core domain schemas so migrations remain focused and independent. Ships with token revocation, refresh token rotation, and role/policy hooks configured out of the box.',
+          'Includes multi-DbContext EF Core 10 with AuditableEntityInterceptor and automated JSON OldValues/NewValues audit diffing, switchable MassTransit Event Bus (InMemory, RabbitMQ, ActiveMQ), Dynamic AppSettings, reactive in-app notifications, and Hangfire background jobs.',
       },
       {
         index: '04',
-        title: 'Production Resilience, Jobs & Observability',
-        summary: 'Pre-wired OpenTelemetry, Serilog, Polly HTTP resilience, Rate Limiting, Scalar UI, and Hangfire.',
+        title: 'WebAPI, MudBlazor Server UI & 39 Automated Tests',
+        summary:
+          '100% offline Scalar OpenAPI UI, modern MudBlazor enterprise shell with Ctrl+K Command Palette, and zero-DB integration tests.',
         details:
-          'Move directly to domain features instead of plumbing cross-cutting concerns. Includes structured Console + File Serilog sinks, health check endpoints, response caching, Scalar interactive API explorer, and SQL-backed Hangfire background workers.',
+          'WebAPI bundles scalar.min.js locally for air-gapped networks alongside API versioning, rate limiting, and OpenTelemetry. WebUI includes 6 theme presets, breadcrumbs, and side-by-side audit diff modals. All 39 tests run out of the box using SQLite in-memory CustomWebApplicationFactory.',
         featured: true,
       },
     ],
   },
   {
-    slug: 'minimdev-mediator',
-    name: 'MinimDev.Mediator',
-    shortName: 'MinimDev Mediator',
-    tagline: 'Standalone MIT-licensed Roslyn source-generated mediator package extracted for any .NET 10 solution.',
+    slug: 'clean-architecture-scaffolder',
+    name: 'MinimDev Clean Architecture Scaffolder',
+    shortName: 'ArchStudio Scaffolder',
+    tagline:
+      'Desktop GUI code generator (ArchStudio) built with .NET MAUI Blazor Hybrid for Clean Architecture & CQRS scaffolding.',
     description:
-      'A standalone, dependency-free CQRS and notification dispatcher powered by C# source generators. Built to give teams compile-time safety, pipeline behaviors, and zero-allocation request dispatch without commercial licensing constraints.',
-    category: 'Libraries',
-    ecosystem: '.NET 10 / Roslyn',
-    status: 'In Progress',
-    version: '0.4.0-preview',
+      'Official companion desktop scaffolder for Minimdev.CleanArchitecture.Template. Visually define Domain entities and generate Clean Architecture & CQRS boilerplate—Commands, Queries, FluentValidation validators, Repositories, EF Core configurations, smart REST controllers, and Roslyn-injected DbSets—in seconds using customizable Scriban templates.',
+    category: 'Tooling',
+    ecosystem: '.NET 10 / MAUI Blazor',
+    status: 'Stable',
+    version: '1.0.0',
     license: 'MIT',
-    githubUrl: 'https://github.com/MinimDev',
-    defaultDocSlug: 'overview',
+    githubRepo: 'MinimDev/minimdev-clean-architecture-scaffolder',
+    githubUrl: 'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder',
+    installCommand:
+      'git clone https://github.com/MinimDev/minimdev-clean-architecture-scaffolder.git',
+    createCommand: 'dotnet workload install maui && dotnet run',
+    defaultDocSlug: 'getting-started',
     hasDocs: true,
     highlights: [
-      'Roslyn Source Generator',
-      'Zero Runtime Reflection',
-      'Pipeline Behaviors',
-      'Native AOT Friendly',
+      '.NET MAUI Blazor Hybrid',
+      'Visual Entity Builder',
+      'Full CQRS & FluentValidation',
+      'Roslyn DbContext Injection',
+      'Customizable Scriban Templates',
+      'Auditing-Aware DTOs',
     ],
     capabilities: [
       {
         index: '01',
-        title: 'Compile-Time Handler Wiring',
-        summary: 'Missing or duplicate handlers surface as compiler diagnostics before code ever ships.',
+        title: 'Visual Entity Builder & Smart Auditing Filter',
+        summary:
+          'Define entities and properties in a desktop UI while automatically keeping audit metadata out of public DTOs.',
         details:
-          'Replaces runtime DI container scanning with generated static dispatch tables and extension methods.',
+          'Supports BaseAuditableEntity and ISoftDeletable conventions out of the box. Auditable properties such as IsDeleted and CreatedAt are automatically filtered from generated API DTOs and Update commands to keep OpenAPI contracts clean.',
         featured: true,
       },
       {
         index: '02',
-        title: 'Composable Pipeline Behaviors',
-        summary: 'Chain validation, logging, transaction scopes, and caching with strongly typed middleware.',
+        title: 'Complete CQRS & FluentValidation Generation',
+        summary:
+          'Generate Create, Update, Delete commands, GetById and paginated GetAll queries, and validators in one click.',
         details:
-          'Keeps cross-cutting application concerns concise without sacrificing stack trace clarity.',
+          'Scaffolds Domain entity classes, domain errors, Application repository interfaces, CQRS command/query handlers, and FluentValidation rules tailored to each entity with optional safe file-overwrite controls.',
       },
-    ],
-  },
-  {
-    slug: 'minimdev-result',
-    name: 'MinimDev.Result',
-    shortName: 'MinimDev Result',
-    tagline: 'Lightweight Railway-Oriented Result and typed Error primitives for expressive .NET domain workflows.',
-    description:
-      'Replace exception-driven control flow with explicit, zero-overhead Result<T> types, typed domain error catalogs, and automatic RFC 9457 ProblemDetails mapping for Minimal APIs and controllers.',
-    category: 'Libraries',
-    ecosystem: '.NET 10 / C#',
-    status: 'Planned',
-    version: 'Roadmap',
-    license: 'MIT',
-    githubUrl: 'https://github.com/MinimDev',
-    hasDocs: false,
-    highlights: [
-      'Typed Domain Errors',
-      'RFC 9457 ProblemDetails',
-      'Zero Exception Overhead',
-    ],
-    capabilities: [
       {
-        index: '01',
-        title: 'Explicit Error Contracts',
-        summary: 'Model Validation, NotFound, Conflict, and Unauthorized outcomes directly in method signatures.',
+        index: '03',
+        title: 'Roslyn-Powered EF Core DbContext Integration',
+        summary:
+          'Safely injects DbSet<T> properties into ApplicationDbContext.cs via Microsoft.CodeAnalysis.CSharp syntax trees.',
         details:
-          'Pairs naturally with CQRS command handlers and HTTP endpoint mappers.',
+          'Also generates IEntityTypeConfiguration mappings and concrete repository classes in Infrastructure.Persistence without fragile regex replacements or breaking existing DbContext code.',
       },
-    ],
-  },
-  {
-    slug: 'minimdev-dokploy-kit',
-    name: 'MinimDev.Dokploy.Kit',
-    shortName: 'Dokploy Blueprints',
-    tagline: 'Hardened multi-stage Dockerfiles, Traefik healthchecks, and Compose blueprints for self-hosted .NET & Next.js apps.',
-    description:
-      'Battle-tested container templates tailored for Dokploy servers. Includes chiseled .NET 10 runtime images, Next.js standalone runners, OpenTelemetry collector presets, and zero-downtime healthcheck patterns.',
-    category: 'Tooling',
-    ecosystem: 'Docker / Dokploy',
-    status: 'Planned',
-    version: 'Roadmap',
-    license: 'MIT',
-    githubUrl: 'https://github.com/MinimDev',
-    hasDocs: false,
-    highlights: [
-      'Dokploy Ready',
-      'Chiseled .NET 10 Images',
-      'Zero-Downtime Healthchecks',
-    ],
-    capabilities: [
       {
-        index: '01',
-        title: 'Production Container Defaults',
-        summary: 'Non-root users, deterministic layer caching, and small Alpine/Chiseled footprints.',
+        index: '04',
+        title: 'Smart REST Controllers & Scriban Templates',
+        summary:
+          'Produces thin [ApiController] endpoints backed by editable .sbn Scriban templates.',
         details:
-          'Engineered to keep self-hosted VPS memory usage predictable under traffic spikes.',
+          'Binds Update commands cleanly to DTOs without leaking route IDs into JSON bodies. Customize any file in the Templates/ directory to match your team’s exact C# coding standards.',
+        featured: true,
       },
     ],
   },
@@ -250,65 +224,66 @@ export const ARCHITECTURE_LAYERS: ArchitectureLayer[] = [
     id: 'domain',
     ringOrder: 1,
     name: 'Domain Layer',
-    projectPattern: 'src/{ProjectName}.Domain',
+    projectPattern: 'src/Core/{ProjectName}.Domain',
     summary:
-      'The inner core containing enterprise business rules, aggregate roots, entities, value objects, domain events, and repository contracts. Depends on zero external frameworks.',
-    dependencyRule: 'No inward or outward project dependencies. Pure C# and BCL primitives only.',
-    allowedDependencies: ['None (zero project references)'],
+      'The inner core containing pure enterprise entities, value objects, domain invariants, and framework-agnostic IDomainEvent contracts with zero external NuGet package dependencies.',
+    dependencyRule:
+      'Zero project references and zero third-party NuGet dependencies. Pure C# and BCL primitives only.',
+    allowedDependencies: ['None (0 project references, 0 NuGet packages)'],
     responsibilities: [
-      'Aggregate roots, entities, and invariant enforcement',
-      'Immutable value objects and strongly typed identifiers',
-      'Domain events raised when meaningful business state transitions occur',
-      'Domain exceptions and shared specification contracts',
+      'Pure domain entities, BaseAuditableEntity, and business invariants',
+      'Immutable value objects and strongly typed domain exceptions',
+      'Framework-agnostic IDomainEvent contracts raised on state transitions',
+      'Directly unit-tested by tests/{ProjectName}.Domain.UnitTests',
     ],
-    technologies: ['C# 14 / .NET 10', 'Zero NuGet framework lock-in', 'Domain Events'],
+    technologies: ['C# / .NET 10', '0 External Packages', 'Framework-Agnostic Domain Events'],
     codeSamples: [
       {
         id: 'entity',
         label: 'Aggregate Entity',
-        fileName: 'src/MyProject.Domain/Entities/Order.cs',
+        fileName: 'src/Core/YourProject.Domain/Entities/Product.cs',
         language: 'csharp',
-        code: `namespace MyProject.Domain.Entities;
+        code: `namespace YourProject.Domain.Entities;
 
-public sealed class Order : BaseAuditableEntity
+public sealed class Product : BaseAuditableEntity
 {
-    private readonly List<OrderItem> _items = [];
+    public string Name { get; private set; } = string.Empty;
+    public string Sku { get; private set; } = string.Empty;
+    public decimal Price { get; private set; }
 
-    public Guid CustomerId { get; private set; }
-    public OrderStatus Status { get; private set; } = OrderStatus.Draft;
-    public IReadOnlyCollection<OrderItem> Items => _items.AsReadOnly();
+    private Product() { } // EF Core constructor
 
-    private Order() { } // EF Core constructor
-
-    public static Order Create(Guid customerId)
+    public static Product Create(string name, string sku, decimal price)
     {
-        if (customerId == Guid.Empty)
-            throw new DomainException("Customer identifier is required.");
+        if (string.IsNullOrWhiteSpace(name))
+            throw new DomainException("Product name is required.");
 
-        var order = new Order { CustomerId = customerId };
-        order.AddDomainEvent(new OrderCreatedEvent(order.Id, customerId));
-        return order;
-    }
+        if (price < 0)
+            throw new DomainException("Product price cannot be negative.");
 
-    public void AddItem(string sku, int quantity, decimal unitPrice)
-    {
-        if (quantity <= 0)
-            throw new DomainException("Order quantity must be positive.");
+        var product = new Product
+        {
+            Name = name.Trim(),
+            Sku = sku.Trim().ToUpperInvariant(),
+            Price = price
+        };
 
-        _items.Add(new OrderItem(sku, quantity, unitPrice));
+        product.AddDomainEvent(new ProductCreatedEvent(product.Id, product.Name));
+        return product;
     }
 }`,
       },
       {
         id: 'event',
         label: 'Domain Event',
-        fileName: 'src/MyProject.Domain/Events/OrderCreatedEvent.cs',
+        fileName: 'src/Core/YourProject.Domain/Events/ProductCreatedEvent.cs',
         language: 'csharp',
-        code: `namespace MyProject.Domain.Events;
+        code: `namespace YourProject.Domain.Events;
 
-public sealed record OrderCreatedEvent(
-    Guid OrderId,
-    Guid CustomerId
+// Pure framework-agnostic contract — zero dependency on third-party packages
+public sealed record ProductCreatedEvent(
+    Guid ProductId,
+    string Name
 ) : IDomainEvent
 {
     public DateTimeOffset OccurredOnUtc { get; } = DateTimeOffset.UtcNow;
@@ -320,72 +295,82 @@ public sealed record OrderCreatedEvent(
     id: 'application',
     ringOrder: 2,
     name: 'Application Layer',
-    projectPattern: 'src/{ProjectName}.Application',
+    projectPattern: 'src/Core/{ProjectName}.Application',
     summary:
-      'Orchestrates application use cases through CQRS commands and queries dispatched via the compile-time source-generated mediator. Defines interfaces implemented by Infrastructure.',
-    dependencyRule: 'References Domain only. Never references Entity Framework, SQL, or HTTP packages.',
-    allowedDependencies: ['{ProjectName}.Domain'],
+      'Orchestrates CQRS commands and queries using the third-party MIT-licensed martinothamar/Mediator source generator with ValueTask<TResult> handlers, ordered pipeline behaviors, FluentValidation, and PBAC permission contracts.',
+    dependencyRule:
+      'References Domain only. Never references Entity Framework Core, SQL drivers, or ASP.NET Core HTTP internals.',
+    allowedDependencies: ['src/Core/{ProjectName}.Domain'],
     responsibilities: [
-      'CQRS Command and Query handlers organized by vertical feature slice',
-      'Request validation via FluentValidation pipeline behaviors',
-      'DTO projections and mapping boundaries',
-      'Abstraction interfaces (IApplicationDbContext, IIdentityService, IClock)',
+      'Compile-time source-generated CQRS handlers returning ValueTask<TResult>',
+      'Pipeline behaviors: IdempotencyBehaviour, LoggingBehaviour, ValidationBehaviour, DomainEventPublishingBehaviour',
+      'Granular PBAC permission constants (Permissions.*) and declarative [HasPermission(...)] attributes',
+      'FluentValidation rules, DTOs, and repository/service abstraction contracts',
     ],
-    technologies: ['Source-Generated Mediator', 'CQRS', 'FluentValidation', 'AutoMapper'],
+    technologies: [
+      'martinothamar/Mediator (MIT)',
+      'ValueTask<TResult> CQRS',
+      'FluentValidation',
+      'PBAC Contracts',
+    ],
     codeSamples: [
       {
         id: 'command',
-        label: 'CQRS Command & Handler',
-        fileName: 'src/MyProject.Application/Orders/Commands/CreateOrderCommand.cs',
+        label: 'ValueTask CQRS Handler',
+        fileName: 'src/Core/YourProject.Application/Features/Products/Commands/CreateProductCommand.cs',
         language: 'csharp',
-        code: `namespace MyProject.Application.Orders.Commands;
+        code: `using Mediator;
 
-public sealed record CreateOrderCommand(
-    Guid CustomerId,
-    IReadOnlyList<OrderItemDto> Items
+namespace YourProject.Application.Features.Products.Commands;
+
+public sealed record CreateProductCommand(
+    string Name,
+    string Sku,
+    decimal Price
 ) : IRequest<Result<Guid>>;
 
-public sealed class CreateOrderCommandHandler(
-    IApplicationDbContext dbContext
-) : IRequestHandler<CreateOrderCommand, Result<Guid>>
+public sealed class CreateProductCommandHandler(
+    IProductRepository repository,
+    IUnitOfWork unitOfWork
+) : IRequestHandler<CreateProductCommand, Result<Guid>>
 {
-    public async Task<Result<Guid>> Handle(
-        CreateOrderCommand request,
+    public async ValueTask<Result<Guid>> Handle(
+        CreateProductCommand request,
         CancellationToken cancellationToken)
     {
-        var order = Order.Create(request.CustomerId);
+        var product = Product.Create(request.Name, request.Sku, request.Price);
 
-        foreach (var item in request.Items)
-        {
-            order.AddItem(item.Sku, item.Quantity, item.UnitPrice);
-        }
+        await repository.AddAsync(product, cancellationToken);
+        await unitOfWork.SaveChangesAsync(cancellationToken);
 
-        dbContext.Orders.Add(order);
-        await dbContext.SaveChangesAsync(cancellationToken);
-
-        return Result.Success(order.Id);
+        return Result<Guid>.Success(product.Id);
     }
 }`,
       },
       {
         id: 'validator',
         label: 'FluentValidation Rule',
-        fileName: 'src/MyProject.Application/Orders/Commands/CreateOrderCommandValidator.cs',
+        fileName: 'src/Core/YourProject.Application/Features/Products/Commands/CreateProductCommandValidator.cs',
         language: 'csharp',
-        code: `namespace MyProject.Application.Orders.Commands;
+        code: `using FluentValidation;
 
-public sealed class CreateOrderCommandValidator
-    : AbstractValidator<CreateOrderCommand>
+namespace YourProject.Application.Features.Products.Commands;
+
+public sealed class CreateProductCommandValidator
+    : AbstractValidator<CreateProductCommand>
 {
-    public CreateOrderCommandValidator()
+    public CreateProductCommandValidator()
     {
-        RuleFor(x => x.CustomerId)
+        RuleFor(x => x.Name)
             .NotEmpty()
-            .WithMessage("A valid customer ID is required.");
+            .MaximumLength(200);
 
-        RuleFor(x => x.Items)
+        RuleFor(x => x.Sku)
             .NotEmpty()
-            .WithMessage("An order must contain at least one item.");
+            .MaximumLength(64);
+
+        RuleFor(x => x.Price)
+            .GreaterThanOrEqualTo(0);
     }
 }`,
       },
@@ -395,83 +380,82 @@ public sealed class CreateOrderCommandValidator
     id: 'infrastructure',
     ringOrder: 3,
     name: 'Infrastructure Layer',
-    projectPattern: 'src/{ProjectName}.Infrastructure',
+    projectPattern: 'src/Infrastructure/{ProjectName}.Infrastructure.*',
     summary:
-      'Implements external I/O and technical integrations: dual Entity Framework Core DbContexts (Application + Identity), JWT Refresh Token auth, Hangfire jobs, Polly HTTP resilience, and Serilog.',
-    dependencyRule: 'References Application (and transitively Domain). Keeps database and external SDK details isolated.',
-    allowedDependencies: ['{ProjectName}.Application', '{ProjectName}.Domain'],
+      'Split into four dedicated projects: Persistence (EF Core 10, Multi-DbContext, AuditableEntityInterceptor with JSON diffing), Identity (ASP.NET Identity, PBAC, JWT + Refresh Token rotation), Shared (AppSettings, Notifications, Hangfire), and Messaging (MassTransit Event Bus).',
+    dependencyRule:
+      'Each Infrastructure project references Application and Domain. External SDKs, databases, and message brokers stay isolated from Core.',
+    allowedDependencies: [
+      'src/Core/{ProjectName}.Application',
+      'src/Core/{ProjectName}.Domain',
+    ],
     responsibilities: [
-      'Dual EF Core DbContexts separating Application schemas from ASP.NET Core Identity',
-      'JWT access token issuance and rotating Refresh Token persistence',
-      'Polly HTTP resilience policies (retries, circuit breakers, timeouts)',
-      'Hangfire background job scheduling and Serilog structured logging',
+      'Infrastructure.Persistence: EF Core 10, Multi-DbContext, AuditableEntityInterceptor (OldValues/NewValues JSON diffing), Unit of Work',
+      'Infrastructure.Identity: ASP.NET Core Identity, PBAC PermissionPolicyProvider & IPermissionService (IMemoryCache 15m TTL), JWT + Refresh Token rotation',
+      'Infrastructure.Shared: Dynamic AppSettings, In-App Notifications, Hangfire background jobs',
+      'Infrastructure.Messaging: Switchable MassTransit Event Bus (InMemory, RabbitMQ, or ActiveMQ)',
     ],
     technologies: [
-      'Entity Framework Core',
-      'ASP.NET Core Identity + JWT',
-      'Hangfire',
-      'Polly Http.Resilience',
-      'Serilog & OpenTelemetry',
+      'EF Core 10 & Multi-DbContext',
+      'ASP.NET Identity + PBAC + JWT',
+      'MassTransit Event Bus',
+      'Hangfire & Dynamic AppSettings',
     ],
     codeSamples: [
       {
-        id: 'di',
-        label: 'Infrastructure DI Setup',
-        fileName: 'src/MyProject.Infrastructure/DependencyInjection.cs',
+        id: 'pbac',
+        label: 'PBAC Authorization Handler',
+        fileName: 'src/Infrastructure/YourProject.Infrastructure.Identity/Authorization/PermissionAuthorizationHandler.cs',
         language: 'csharp',
-        code: `namespace MyProject.Infrastructure;
-
-public static class DependencyInjection
+        code: `public sealed class PermissionAuthorizationHandler(
+    IPermissionService permissionService
+) : AuthorizationHandler<PermissionRequirement>
 {
-    public static IServiceCollection AddInfrastructureServices(
-        this IServiceCollection services,
-        IConfiguration configuration)
+    protected override async Task HandleRequirementAsync(
+        AuthorizationHandlerContext context,
+        PermissionRequirement requirement)
     {
-        services.AddDbContext<ApplicationDbContext>(options =>
-            options.UseSqlServer(
-                configuration.GetConnectionString("DefaultConnection")));
+        // Admin role acts as built-in superadmin bypass
+        if (context.User.IsInRole("Admin"))
+        {
+            context.Succeed(requirement);
+            return;
+        }
 
-        services.AddDbContext<IdentityDbContext>(options =>
-            options.UseSqlServer(
-                configuration.GetConnectionString("IdentityConnection")));
+        // Fast-path: check permissions already enriched into JWT claims
+        if (context.User.HasClaim("permission", requirement.Permission))
+        {
+            context.Succeed(requirement);
+            return;
+        }
 
-        services.AddScoped<IApplicationDbContext>(sp =>
-            sp.GetRequiredService<ApplicationDbContext>());
-
-        services.AddHttpClient("ExternalGateway")
-            .AddStandardResilienceHandler();
-
-        services.AddHangfire(config =>
-            config.UseSqlServerStorage(
-                configuration.GetConnectionString("DefaultConnection")));
-
-        return services;
+        var userId = context.User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (userId is not null &&
+            await permissionService.HasPermissionAsync(userId, requirement.Permission))
+        {
+            context.Succeed(requirement);
+        }
     }
 }`,
       },
       {
-        id: 'jwt',
-        label: 'Refresh Token Rotation',
-        fileName: 'src/MyProject.Infrastructure/Identity/TokenService.cs',
+        id: 'messaging',
+        label: 'MassTransit Consumer',
+        fileName: 'src/Infrastructure/YourProject.Infrastructure.Messaging/Consumers/ProductCreatedConsumer.cs',
         language: 'csharp',
-        code: `public async Task<AuthTokens> RotateRefreshTokenAsync(
-    string currentToken,
-    CancellationToken ct)
+        code: `using MassTransit;
+
+namespace YourProject.Infrastructure.Messaging.Consumers;
+
+// Auto-discovered by MassTransit (InMemory / RabbitMQ / ActiveMQ)
+public sealed class ProductCreatedConsumer
+    : IConsumer<ProductCreatedEvent>
 {
-    var stored = await identityContext.RefreshTokens
-        .SingleOrDefaultAsync(t => t.Token == currentToken, ct);
-
-    if (stored is null || !stored.IsActive)
-        throw new UnauthorizedAccessException("Refresh token expired or revoked.");
-
-    stored.Revoke();
-    var replacement = RefreshToken.Create(stored.UserId, lifetimeDays: 14);
-    identityContext.RefreshTokens.Add(replacement);
-    await identityContext.SaveChangesAsync(ct);
-
-    return new AuthTokens(
-        AccessToken: GenerateJwt(stored.UserId),
-        RefreshToken: replacement.Token);
+    public Task Consume(ConsumeContext<ProductCreatedEvent> context)
+    {
+        // React asynchronously after domain event publication
+        return Task.CompletedTask;
+    }
 }`,
       },
     ],
@@ -480,85 +464,74 @@ public static class DependencyInjection
     id: 'presentation',
     ringOrder: 4,
     name: 'Presentation Layer',
-    projectPattern: 'src/{ProjectName}.Api / Web',
+    projectPattern: 'src/Presentation/{ProjectName}.WebAPI & WebUI',
     summary:
-      'Entry point for HTTP APIs and Blazor UI. Exposes thin endpoints that dispatch straight to the source-generated mediator, serves Scalar OpenAPI docs, health checks, response caching, and rate limiting.',
-    dependencyRule: 'References Application and Infrastructure (for DI composition root only). Contains zero business rules.',
-    allowedDependencies: ['{ProjectName}.Application', '{ProjectName}.Infrastructure'],
+      'Dual presentation hosts: WebAPI (versioned REST controllers, [HasPermission] guards, 100% offline Scalar OpenAPI UI, Rate Limiting, OpenTelemetry) and WebUI (Blazor Server + MudBlazor with Ctrl+K Command Palette, PBAC Matrix, Audit Diff Viewer, and 6 themes).',
+    dependencyRule:
+      'WebAPI composes Application and Infrastructure via DI; WebUI communicates strictly with WebAPI over typed HTTP REST clients with automatic silent token refresh.',
+    allowedDependencies: [
+      'src/Core/{ProjectName}.Application',
+      'src/Infrastructure/{ProjectName}.Infrastructure.*',
+    ],
     responsibilities: [
-      'Thin REST / Minimal API endpoints and optional Blazor + MudBlazor UI',
-      'Scalar interactive OpenAPI documentation replacing legacy Swagger UI',
-      'Global exception-to-ProblemDetails middleware and rate limiting policies',
-      'Health check endpoints (/health) for Docker and Dokploy orchestration',
+      'WebAPI: Versioned REST controllers (/api/v1/*) guarded by declarative [HasPermission(...)] attributes',
+      'WebAPI: 100% offline Scalar UI (bundled scalar.min.js), Rate Limiting, Serilog, OpenTelemetry, and health checks',
+      'WebUI: Blazor Server + MudBlazor with Spotlight Command Palette (Ctrl+K), Role Permissions Matrix, and Audit Logs JSON diff modal',
+      'WebUI: Centralized NotificationStateService with reactive unread badge updates and silent 401 token refresh',
     ],
     technologies: [
-      'ASP.NET Core .NET 10',
-      'Scalar OpenAPI UI',
-      'Rate Limiting & Response Caching',
-      'Blazor & MudBlazor',
+      'ASP.NET Core .NET 10 WebAPI',
+      'Offline Scalar OpenAPI UI',
+      'Blazor Server + MudBlazor',
+      'OpenTelemetry & Rate Limiting',
     ],
     codeSamples: [
       {
+        id: 'controller',
+        label: 'PBAC-Guarded Controller',
+        fileName: 'src/Presentation/YourProject.WebAPI/Controllers/v1/ProductsController.cs',
+        language: 'csharp',
+        code: `[ApiController]
+[Route("api/v1/[controller]")]
+public sealed class ProductsController(IMediator mediator) : ControllerBase
+{
+    [HttpPost]
+    [HasPermission(Permissions.Products.Create)]
+    public async Task<IActionResult> Create(
+        [FromBody] CreateProductCommand command,
+        CancellationToken cancellationToken)
+    {
+        var result = await mediator.Send(command, cancellationToken);
+        return result.IsSuccess ? Ok(result) : BadRequest(result);
+    }
+}`,
+      },
+      {
         id: 'program',
-        label: 'Program.cs Composition',
-        fileName: 'src/MyProject.Api/Program.cs',
+        label: 'WebAPI Composition Root',
+        fileName: 'src/Presentation/YourProject.WebAPI/Program.cs',
         language: 'csharp',
         code: `var builder = WebApplication.CreateBuilder(args);
 
 builder.Services
     .AddApplicationServices()
-    .AddInfrastructureServices(builder.Configuration)
-    .AddOpenApi()
-    .AddHealthChecks();
+    .AddPersistenceInfrastructure(builder.Configuration)
+    .AddIdentityInfrastructure(builder.Configuration)
+    .AddSharedInfrastructure(builder.Configuration)
+    .AddMessagingInfrastructure(builder.Configuration)
+    .AddOpenApi();
 
 var app = builder.Build();
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.MapScalarApiReference(options =>
-    {
-        options.Title = "MyProject API Reference";
-        options.Theme = ScalarTheme.Default;
-    });
-}
+app.MapOpenApi();
+app.MapScalarApiReference(); // Offline bundled scalar.min.js
 
 app.UseRateLimiter();
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapHealthChecks("/health");
-app.MapOrderEndpoints();
-
+app.MapControllers();
 app.Run();`,
-      },
-      {
-        id: 'endpoint',
-        label: 'Thin API Endpoint',
-        fileName: 'src/MyProject.Api/Endpoints/OrderEndpoints.cs',
-        language: 'csharp',
-        code: `public static class OrderEndpoints
-{
-    public static IEndpointRouteBuilder MapOrderEndpoints(
-        this IEndpointRouteBuilder routes)
-    {
-        var group = routes.MapGroup("/api/orders")
-            .RequireAuthorization();
-
-        group.MapPost("/", async (
-            CreateOrderCommand command,
-            IMediator mediator,
-            CancellationToken ct) =>
-        {
-            var result = await mediator.Send(command, ct);
-            return result.IsSuccess
-                ? Results.Created($"/api/orders/{result.Value}", new { id = result.Value })
-                : Results.ValidationProblem(result.Errors);
-        });
-
-        return routes;
-    }
-}`,
       },
     ],
   },
@@ -566,82 +539,114 @@ app.Run();`,
 
 export const CHANGELOG_RELEASES: ChangelogRelease[] = [
   {
-    id: 'ca-1-0-0',
+    id: 'ca-1-9-0',
     productSlug: 'clean-architecture-template',
     productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.9.0',
+    date: '2026-10-30',
+    title: 'Source-Generated Mediator Migration (100% Free MIT) & Native AOT Readiness',
+    summary:
+      'Migrated CQRS dispatching to the third-party MIT-licensed martinothamar/Mediator source generator with ValueTask<TResult> handlers and a zero-dependency Domain layer.',
+    changes: [
+      {
+        type: 'Added',
+        text: 'Integrated compile-time martinothamar/Mediator (Mediator.Abstractions & Mediator.SourceGenerator) under the MIT license, eliminating reflection scanning and commercial licensing friction.',
+      },
+      {
+        type: 'Improved',
+        text: 'Converted CQRS handlers and pipeline behaviors to ValueTask<TResult> for low-allocation synchronous paths and .NET 10 Native AOT compatibility.',
+      },
+      {
+        type: 'Improved',
+        text: 'Configured [assembly: MediatorOptions(ServiceLifetime = ServiceLifetime.Scoped)] for safe EF Core DbContext lifetime alignment.',
+      },
+      {
+        type: 'Improved',
+        text: 'Purified Domain layer to zero external NuGet dependencies with a decoupled IDomainEvent interface while preserving Idempotency, Logging, Validation, and DomainEventPublishing behaviors.',
+      },
+    ],
+  },
+  {
+    id: 'scaffolder-1-0-0',
+    productSlug: 'clean-architecture-scaffolder',
+    productName: 'MinimDev Clean Architecture Scaffolder',
     version: 'v1.0.0',
-    date: '2026-03-14',
-    title: '.NET 10 Production Baseline & Source-Generated Mediator',
+    date: '2026-10-27',
+    title: 'ArchStudio MAUI Blazor Desktop Scaffolder & Roslyn DbContext Injection',
     summary:
-      'First stable NuGet package release establishing the .NET 10 Clean Architecture baseline, compile-time CQRS mediator, Scalar UI, and full observability stack.',
+      'Companion desktop GUI code generator for Minimdev.CleanArchitecture.Template supporting visual entity modeling, full CQRS & FluentValidation generation, and editable Scriban templates.',
     changes: [
       {
         type: 'Added',
-        text: 'Full .NET 10 target framework support across Domain, Application, Infrastructure, and Presentation projects.',
+        text: 'Visual Entity Builder built on .NET 10 and .NET MAUI Blazor Hybrid with automatic pluralization and auditing-aware DTO filtering.',
       },
       {
         type: 'Added',
-        text: 'MIT-licensed compile-time Source-Generated Mediator replacing reflection-heavy runtime handler scanning.',
+        text: 'Full CQRS code generation for Create, Update, Delete (with soft-delete support), GetById, and paginated GetAll queries plus FluentValidation rules.',
       },
       {
         type: 'Added',
-        text: 'Dual Entity Framework Core contexts separating core Application entities from ASP.NET Core Identity and Refresh Tokens.',
+        text: 'Roslyn (Microsoft.CodeAnalysis.CSharp) syntax tree rewriting to auto-inject DbSet<T> properties into ApplicationDbContext.',
       },
       {
         type: 'Added',
-        text: 'Scalar interactive OpenAPI UI, Health Checks, OpenTelemetry tracing, and Serilog Console + File sinks.',
-      },
-      {
-        type: 'Added',
-        text: 'Hangfire background job server with SQL Server storage and Polly standard HTTP resilience policies.',
+        text: 'Customizable Scriban (.sbn) templates under Templates/ for Domain, Application, Infrastructure.Persistence, and WebAPI REST controllers.',
       },
     ],
   },
   {
-    id: 'ca-0-9-0',
+    id: 'ca-1-8-0',
     productSlug: 'clean-architecture-template',
     productName: 'Minimdev.CleanArchitecture.Template',
-    version: 'v0.9.0',
-    date: '2026-01-28',
-    title: 'Visual Studio 2022 & dotnet new CLI Packaging',
+    version: 'v1.8.0',
+    date: '2026-10-23',
+    title: 'Reactive Notification State, Command Palette (Ctrl+K) & Shared MudBlazor Library',
     summary:
-      'Structured template metadata (.template.config) for seamless namespace renaming via CLI and IDE project wizards.',
+      'Modernized the Blazor Server WebUI shell with centralized reactive notification state, global Spotlight Command Palette, 6 enterprise themes, and reusable CRUD components.',
     changes: [
       {
         type: 'Added',
-        text: 'Published NuGet template package metadata supporting dotnet new cleanarch -n <ProjectName>.',
+        text: 'NotificationStateService scoped state management with instant badge updates and silent 401 Unauthorized token refresh in AuthorizedHttpClient.',
+      },
+      {
+        type: 'Added',
+        text: 'Spotlight-style Command Palette (Ctrl+K / Cmd+K), dynamic AppBreadcrumbs, ThemePickerMenu (6 enterprise themes), and dedicated AuthLayout.',
+      },
+      {
+        type: 'Added',
+        text: 'Shared WebUI component library: PageHeader, EmptyState, ConfirmDeleteDialog, TableSkeleton, and StatCard.',
       },
       {
         type: 'Improved',
-        text: 'Automatic solution, csproj, and namespace token replacement without manual find-and-replace steps.',
-      },
-      {
-        type: 'Fixed',
-        text: 'Resolved EF Core design-time factory path resolution when running migrations from solution root.',
+        text: 'Upgraded Products, Users (PBAC matrix), AuditLogs (side-by-side JSON diff viewer), and AppSettings pages with responsive mobile touch targets.',
       },
     ],
   },
   {
-    id: 'mediator-0-4-0',
-    productSlug: 'minimdev-mediator',
-    productName: 'MinimDev.Mediator',
-    version: 'v0.4.0-preview',
-    date: '2026-04-02',
-    title: 'Standalone Roslyn Source Generator Extraction',
+    id: 'ca-1-7-0',
+    productSlug: 'clean-architecture-template',
+    productName: 'Minimdev.CleanArchitecture.Template',
+    version: 'v1.7.0',
+    date: '2026-10-20',
+    title: 'Enterprise Permission-Based Access Control (PBAC) & Role Matrix UI',
     summary:
-      'Initial preview extracting the template mediator into an independent NuGet library with compile-time diagnostics.',
+      'Replaced static string roles with granular permission-based authorization, dynamic policy synthesis, JWT permission claims enrichment, and an interactive WebUI permissions matrix.',
     changes: [
       {
         type: 'Added',
-        text: 'Incremental Roslyn IIncrementalGenerator emitting static handler dispatchers with zero reflection.',
+        text: 'Declarative [HasPermission(...)] attribute, PermissionPolicyProvider, and PermissionAuthorizationHandler with automatic Admin superadmin bypass.',
       },
       {
-        type: 'Improved',
-        text: 'Pipeline behavior ordering attributes and cancellation token propagation checks.',
+        type: 'Added',
+        text: 'RolePermission entity mapping, IMemoryCache-backed IPermissionService with automatic invalidation, and JWT access token permission claims enrichment.',
       },
       {
-        type: 'Fixed',
-        text: 'Eliminated duplicate service registration warnings when multiple assemblies share a request contract.',
+        type: 'Added',
+        text: 'PBAC management endpoints in UsersController and interactive Role Permissions Matrix in Users.razor with permission-filtered sidebar navigation.',
+      },
+      {
+        type: 'Added',
+        text: 'Automated PermissionsTests unit tests and UsersControllerTests integration tests validating 403 Forbidden enforcement and dynamic updates.',
       },
     ],
   },
@@ -650,46 +655,32 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
 export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
   {
     id: 'rm-1',
-    quarter: 'Q2 2026',
+    quarter: 'Next in Template',
     productName: 'Minimdev.CleanArchitecture.Template',
     productSlug: 'clean-architecture-template',
     status: 'Active',
-    title: 'Multi-Database Provider Flags & Aspire Orchestration',
+    title: 'Multi-Database Provider Options & Expanded Test Coverage',
     description:
-      'Add first-class CLI flags to select PostgreSQL or SQL Server at scaffold time, plus optional .NET Aspire local orchestration.',
+      'Continue strengthening the .NET 10 Clean Architecture baseline with flexible database provider choices, container polish, and updated Visual Studio 2026 & CLI experience.',
     deliverables: [
-      'CLI --database postgres|sqlserver switch in template.json',
-      'Optional .NET Aspire AppHost & ServiceDefaults project',
-      'Containerized integration test harness using Testcontainers',
+      'Streamlined database provider switching alongside EF Core 10 Multi-DbContext',
+      'Expanded automated integration test scenarios across PBAC, messaging, and audit trails',
+      'Ongoing .NET 10 SDK & NuGet package maintenance releases',
     ],
   },
   {
     id: 'rm-2',
-    quarter: 'Q3 2026',
-    productName: 'MinimDev.Mediator',
-    productSlug: 'minimdev-mediator',
+    quarter: 'Next in ArchStudio',
+    productName: 'MinimDev Clean Architecture Scaffolder',
+    productSlug: 'clean-architecture-scaffolder',
     status: 'In Progress',
-    title: 'v1.0 Standalone NuGet Release & Native AOT Benchmarks',
+    title: 'Template v1.9+ Alignment, Relationships & Scriban Presets',
     description:
-      'Ship the source-generated mediator as a standalone MIT NuGet package with published BenchmarkDotNet comparisons and Roslyn analyzers.',
+      'Keep ArchStudio tightly aligned with Minimdev.CleanArchitecture.Template v1.9+ (ValueTask source-generated mediator & PBAC attributes) while expanding entity modeling.',
     deliverables: [
-      'Compile-time analyzer warnings for unhandled IRequest<T> types',
-      'Streaming IStreamRequest<T> support via IAsyncEnumerable',
-      'Published BenchmarkDotNet suite vs reflection mediators',
-    ],
-  },
-  {
-    id: 'rm-3',
-    quarter: 'Q4 2026',
-    productName: 'MinimDev.Result & Dokploy Kit',
-    status: 'Planned',
-    title: 'Result Primitives & Self-Hosted Dokploy Blueprints',
-    description:
-      'Expand the MinimDev ecosystem with typed Result/Error libraries and turnkey Docker/Dokploy deployment recipes for .NET and web workloads.',
-    deliverables: [
-      'MinimDev.Result NuGet library with automatic ProblemDetails endpoint filters',
-      'Dokploy templates for .NET 10 API + PostgreSQL + Redis + OpenTelemetry',
-      'Unified multi-product documentation versioning across all MinimDev repos',
+      'Default Scriban templates updated for ValueTask<TResult> Mediator & [HasPermission] guards',
+      'Relational property modeling & dry-run diff preview before writing files',
+      'Pre-packaged desktop release builds alongside source builds',
     ],
   },
 ];

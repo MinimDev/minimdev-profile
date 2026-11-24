@@ -1,18 +1,18 @@
 ---
 title: Getting Started
-description: Install Minimdev.CleanArchitecture.Template from NuGet, scaffold a .NET 10 solution, run migrations, and explore the Scalar API reference.
+description: Install Minimdev.CleanArchitecture.Template from NuGet, scaffold a .NET 10 solution, run 39 automated tests, and launch WebAPI + MudBlazor WebUI.
 section: Getting Started
 order: 1
-updatedAt: "2026-03-14"
+updatedAt: "2026-10-30"
 ---
 
 ## Prerequisites
 
-Before creating your first solution with `Minimdev.CleanArchitecture.Template`, verify that your local development machine has the required SDKs installed:
+Before creating your first solution with `Minimdev.CleanArchitecture.Template`, verify that your development environment includes:
 
 - **.NET 10 SDK** (or newer)
-- **Visual Studio 2022**, **JetBrains Rider**, or **VS Code** with C# Dev Kit
-- **SQL Server** (LocalDB, Docker container, or remote instance)
+- **Visual Studio 2022 / 2026**, **JetBrains Rider**, or **VS Code** with C# Dev Kit
+- **SQL Server** (LocalDB, Docker via the included `docker-compose.yml`, or a remote instance)
 
 ## Install the Template Package
 
@@ -22,58 +22,62 @@ Install the official template directly from NuGet using the .NET CLI:
 dotnet new install Minimdev.CleanArchitecture.Template
 ```
 
-To verify that the template is registered locally, list your installed templates:
+To verify that the template is registered locally:
 
 ```bash
 dotnet new list cleanarch
 ```
 
+> **Prefer Visual Studio?** Open Visual Studio 2022 or 2026, choose **Create a new project**, search for **"Clean Architecture Solution"**, and click **Create**. All namespaces and project references are renamed automatically.
+
 ## Scaffold a New Solution
 
-Generate a new Clean Architecture solution using the `cleanarch` short name. The template automatically renames all `.csproj` files, solution entries, and C# namespaces to match your chosen project name.
+Generate a new Clean Architecture solution using the `cleanarch` short name:
 
 ```bash
-dotnet new cleanarch -n Acme.Commerce -o Acme.Commerce
-cd Acme.Commerce
+dotnet new cleanarch -n MyCompany.OrderService -o MyCompany.OrderService
+cd MyCompany.OrderService
+dotnet build
 ```
 
-### Generated Project Layout
+### Generated Solution Structure
 
-| Project | Layer | Primary Responsibility |
+| Project Path | Layer | Primary Responsibility |
 | --- | --- | --- |
-| `Acme.Commerce.Domain` | Core | Entities, value objects, domain events, and invariants |
-| `Acme.Commerce.Application` | Core | CQRS commands/queries, validators, and abstractions |
-| `Acme.Commerce.Infrastructure` | Infrastructure | Dual EF Core contexts, Identity, JWT, Hangfire, Polly |
-| `Acme.Commerce.Api` | Presentation | ASP.NET Core endpoints, Scalar UI, rate limiting, health checks |
+| `src/Core/{Name}.Domain` | Core | Pure entities, value objects, domain events (**0 external NuGet packages**) |
+| `src/Core/{Name}.Application` | Core | CQRS handlers (`ValueTask`), Mediator pipelines, FluentValidation, PBAC contracts, DTOs |
+| `src/Infrastructure/{Name}.Infrastructure.Persistence` | Infrastructure | EF Core 10, Multi-DbContext, `AuditableEntityInterceptor`, JSON audit diffing, Repositories |
+| `src/Infrastructure/{Name}.Infrastructure.Identity` | Infrastructure | ASP.NET Identity, PBAC Engine, JWT `TokenService`, Refresh Token rotation |
+| `src/Infrastructure/{Name}.Infrastructure.Shared` | Infrastructure | Dynamic AppSettings, In-App Notifications, Hangfire background jobs |
+| `src/Infrastructure/{Name}.Infrastructure.Messaging` | Infrastructure | MassTransit Event Bus (switchable InMemory, RabbitMQ, or ActiveMQ) |
+| `src/Presentation/{Name}.WebAPI` | Presentation | Versioned REST API, **100% Offline Scalar UI**, Rate Limiting, OpenTelemetry |
+| `src/Presentation/{Name}.WebUI` | Presentation | Blazor Server + MudBlazor UI, Command Palette (`Ctrl+K`), PBAC Matrix, 6 Themes |
+| `tests/` | Testing | `Domain.UnitTests`, `Application.UnitTests`, and `Application.IntegrationTests` (39 tests) |
 
-## Configure Database Connection Strings
+## Run Automated Tests (Zero SQL Server Setup)
 
-Open `src/Acme.Commerce.Api/appsettings.Development.json` and update both the Application and Identity connection strings:
-
-```json
-{
-  "ConnectionStrings": {
-    "DefaultConnection": "Server=localhost,1433;Database=AcmeCommerceApp;User Id=sa;Password=YourStrongPassword!;TrustServerCertificate=True;",
-    "IdentityConnection": "Server=localhost,1433;Database=AcmeCommerceIdentity;User Id=sa;Password=YourStrongPassword!;TrustServerCertificate=True;"
-  }
-}
-```
-
-## Apply Entity Framework Core Migrations
-
-Run migrations for both DbContexts before launching the API:
+The template ships with **39 automated tests** across Domain, Application, and end-to-end Integration suites. Integration tests use `CustomWebApplicationFactory` with **SQLite In-Memory**, so you can verify the entire HTTP pipeline locally or in CI/CD without provisioning a database server:
 
 ```bash
-dotnet ef database update --project src/Acme.Commerce.Infrastructure --startup-project src/Acme.Commerce.Api --context ApplicationDbContext
-dotnet ef database update --project src/Acme.Commerce.Infrastructure --startup-project src/Acme.Commerce.Api --context IdentityDbContext
+dotnet test
 ```
 
-## Run and Explore Scalar API Docs
+## Launch with Docker Compose or Local CLI
 
-Start the Presentation host:
+Start SQL Server, RabbitMQ, and the WebAPI container together using the included `docker-compose.yml`:
 
 ```bash
-dotnet run --project src/Acme.Commerce.Api
+docker-compose up -d
 ```
 
-Once running in `Development` mode, open the built-in **Scalar UI** at `/scalar/v1` to inspect endpoints, authenticate with a JWT bearer token, and test live requests. Verify container readiness at `/health`.
+Or run the `WebAPI` project directly via the .NET CLI:
+
+```bash
+dotnet run --project src/Presentation/MyCompany.OrderService.WebAPI
+```
+
+Open the bundled **100% offline Scalar OpenAPI UI** (no CDN assets required) to inspect endpoints, authenticate with JWT bearer tokens, and test live requests.
+
+## Next Step: Visual Entity & CQRS Scaffolding
+
+Once your solution is created, use our companion desktop tool **[MinimDev Clean Architecture Scaffolder (ArchStudio)](/products/clean-architecture-scaffolder)** to visually define Domain entities and generate full CQRS commands, queries, FluentValidation rules, EF Core configurations, Roslyn-injected `DbSet` properties, and REST controllers in seconds. Read the [ArchStudio Getting Started Guide](/docs/clean-architecture-scaffolder/getting-started).
