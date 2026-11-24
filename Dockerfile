@@ -9,13 +9,22 @@ ENV NEXT_TELEMETRY_DISABLED=1
 FROM base AS deps
 RUN apk add --no-cache libc6-compat
 COPY package.json package-lock.json* ./
-#RUN npm ci
-RUN if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+ENV NODE_OPTIONS="--dns-result-order=ipv4first --max-old-space-size=1536"
+
+RUN --mount=type=cache,target=/root/.npm \
+    if [ -f package-lock.json ]; then \
+      npm ci --no-audit --no-fund; \
+    else \
+      npm install --no-audit --no-fund --maxsockets=3; \
+    fi
 
 # Stage 2: Build Next.js standalone bundle
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+
+ENV NODE_OPTIONS="--max-old-space-size=2048"
 RUN npm run build
 
 # Stage 3: Minimal non-root production runner
