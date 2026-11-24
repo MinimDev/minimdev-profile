@@ -99,7 +99,7 @@ export const PRODUCTS: Product[] = [
     category: 'Templates',
     ecosystem: '.NET 10 / C#',
     status: 'Stable',
-    version: '1.9.0',
+    version: '1.9.1',
     license: 'MIT',
     githubRepo: 'MinimDev/dotnet-clean-architecture-template',
     githubUrl: 'https://github.com/MinimDev/dotnet-clean-architecture-template',
@@ -178,7 +178,7 @@ export const PRODUCTS: Product[] = [
     hasDocs: true,
     highlights: [
       '.NET MAUI Blazor Hybrid',
-      'Aligned with Template v1.9.0',
+      'Aligned with Template v1.9.1',
       'Full-Stack MudBlazor WebUI Gen',
       'ValueTask Mediator & PBAC',
       'Roslyn DbContext & Permissions Injection',
@@ -196,7 +196,7 @@ export const PRODUCTS: Product[] = [
       },
       {
         index: '02',
-        title: 'Template v1.9.0 CQRS & FluentValidation Generation',
+        title: 'Template v1.9.1 CQRS & FluentValidation Generation',
         summary:
           'Generates compile-time Mediator ValueTask<Result<T>> handlers, validators (including DeleteCommandValidator), and SearchTerm pagination.',
         details:
@@ -548,9 +548,9 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     productName: 'MinimDev Clean Architecture Scaffolder',
     version: 'commit faa5882',
     date: '2026-11-24',
-    title: 'Align Scaffolder with CleanArchitecture Template v1.9.0 & Fix MAUI Build',
+    title: 'Align Scaffolder with CleanArchitecture Template v1.9.1 & Fix MAUI Build',
     summary:
-      'Updated generated CQRS, WebAPI, and MudBlazor WebUI templates to match Minimdev.CleanArchitecture.Template v1.9.0 and resolved .NET 10 MAUI workload restore issues.',
+      'Updated generated CQRS, WebAPI, and MudBlazor WebUI templates to match Minimdev.CleanArchitecture.Template v1.9.1 and resolved .NET 10 MAUI workload restore issues.',
     sourceLabel: 'GitHub Commits',
     githubUrl:
       'https://github.com/MinimDev/minimdev-clean-architecture-scaffolder/commit/faa5882',
@@ -577,16 +577,16 @@ export const CHANGELOG_RELEASES: ChangelogRelease[] = [
     id: 'ca-1-9-0',
     productSlug: 'clean-architecture-template',
     productName: 'Minimdev.CleanArchitecture.Template',
-    version: 'v1.9.0',
+    version: 'v1.9.1',
     date: '2026-10-30',
     title: 'Source-Generated Mediator Migration (100% Free MIT) & Native AOT Readiness',
     summary:
       'Replaced commercial/dual-licensed MediatR with compile-time martinothamar/Mediator, ValueTask<TResult> handlers, and a zero-package Domain layer.',
     sourceLabel: 'GitHub & NuGet',
     githubUrl:
-      'https://github.com/MinimDev/dotnet-clean-architecture-template/releases/tag/v1.9.0',
+      'https://github.com/MinimDev/dotnet-clean-architecture-template/releases/tag/v1.9.1',
     nugetUrl:
-      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.9.0',
+      'https://www.nuget.org/packages/Minimdev.CleanArchitecture.Template/1.9.1',
     changes: [
       {
         type: 'Added',
@@ -963,7 +963,7 @@ export const ROADMAP_MILESTONES: RoadmapMilestone[] = [
     status: 'In Progress',
     title: 'Tagged Releases, Diff Preview & Multi-Entity Batch Scaffolding',
     description:
-      'Build on the v1.9.0 template alignment and full-stack MudBlazor WebUI generation with tagged desktop installers and dry-run file previews.',
+      'Build on the v1.9.1 template alignment and full-stack MudBlazor WebUI generation with tagged desktop installers and dry-run file previews.',
     deliverables: [
       'Versioned GitHub Releases with pre-packaged desktop binaries alongside source builds',
       'Dry-run diff preview before writing or overwriting generated C# and Razor files',
